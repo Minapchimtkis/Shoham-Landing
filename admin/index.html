@@ -293,6 +293,101 @@ textarea.input{min-height:110px;padding:12px;resize:vertical;line-height:1.6}
 .ov-wait button{align-self:flex-start;min-height:36px;padding:0 15px;border-radius:11px;border:0;
   color:#fff;font-size:11.5px;font-weight:900}
 .ov-wait button:active{opacity:.82}
+
+/* ══ ‏יומן ═══════════════════════════════════════════════════
+   ‏פגישות עסקיות בלבד · ‏כל פגישה שייכת לליד או לשם חופשי.
+   ‏שלוש תצוגות · ‏חודש לתמונה הכללית, שבוע לתכנון, יום לעבודה.
+   ═════════════════════════════════════════════════════════ */
+.cal-bar{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+/* ‏שתי שורות בכוונה · ‏שלוש קבוצות כפתורים לא נכנסות לרוחב
+   ‏טלפון, ועטיפה אוטומטית זרקה את הניווט לשורה משלו בצד הלא נכון. */
+.cal-head2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.cal-seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line)}
+.cal-seg button{min-height:32px;padding:0 13px;border:0;border-radius:9px;background:none;
+  color:var(--muted);font-size:11.5px;font-weight:900}
+.cal-seg button.on{background:rgba(139,92,246,.18);color:#dacaff}
+.cal-nav{display:flex;align-items:center;gap:5px;margin-inline-start:auto}
+.cal-nav button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--muted);font-size:14px;line-height:1;display:grid;place-items:center}
+.cal-nav button.cal-today{width:auto;padding:0 12px;font-size:11px;font-weight:900}
+.cal-title{font-size:14px;font-weight:900;min-width:124px}
+.cal-add{min-height:38px;padding:0 15px;border-radius:12px;border:0;background:var(--purple);
+  color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;gap:6px}
+.cal-add:active{opacity:.85}
+
+/* ‏חודש */
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:5px}
+.cal-dow span{text-align:center;color:var(--muted2);font-size:9.5px;font-weight:900}
+.cal-month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{position:relative;min-height:62px;border:1px solid var(--line);border-radius:11px;
+  padding:5px 4px 4px;background:rgba(255,255,255,.018);display:flex;flex-direction:column;gap:3px;
+  text-align:center;color:var(--text)}
+.cal-day.out{opacity:.32}
+.cal-day.today{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.09)}
+.cal-day.sel{outline:2px solid var(--purple);outline-offset:-2px}
+.cal-day>b{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.cal-day .cal-pips{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.cal-pip{width:5px;height:5px;border-radius:50%;background:var(--purple)}
+.cal-day .cal-more{color:var(--muted2);font-size:8.5px;font-weight:800}
+
+/* ‏שבוע */
+.cal-week{display:grid;gap:7px}
+.cal-wday{border:1px solid var(--line);border-radius:13px;padding:9px 11px;background:rgba(255,255,255,.018)}
+.cal-wday.today{border-color:rgba(139,92,246,.42);background:rgba(139,92,246,.07)}
+.cal-wday-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.cal-wday-head b{font-size:12px;font-weight:900}
+.cal-wday-head span{color:var(--muted2);font-size:9.5px;font-weight:800}
+
+/* ‏יום · ‏ציר שעות עם קו "עכשיו" */
+.cal-hours{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:rgba(255,255,255,.015)}
+.cal-hour{display:grid;grid-template-columns:46px 1fr;min-height:48px;border-bottom:1px solid var(--line)}
+.cal-hour:last-child{border-bottom:0}
+.cal-hour>span{padding:5px 8px 0 0;color:var(--muted2);font-size:9.5px;font-weight:800;
+  border-inline-end:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cal-hour>div{padding:4px;display:flex;flex-direction:column;gap:4px}
+.cal-now{position:absolute;inset-inline:0;height:0;border-top:2px solid var(--red);z-index:3;pointer-events:none}
+.cal-now:after{content:"עכשיו";position:absolute;inset-inline-end:6px;top:-9px;background:var(--red);
+  color:#fff;font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:999px}
+
+/* ‏כרטיס פגישה */
+.mt{display:flex;align-items:center;gap:8px;width:100%;text-align:right;padding:8px 10px;
+  border:1px solid var(--line2);border-radius:11px;color:var(--text);
+  background:linear-gradient(180deg,rgba(139,92,246,.17),rgba(139,92,246,.07))}
+.mt:active{opacity:.82}
+.mt.done{opacity:.52}
+.mt.cancelled{opacity:.45;text-decoration:line-through}
+.mt-time{font-size:10px;font-weight:900;color:#cfc0ff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mt-body{flex:1;min-width:0}
+.mt-body b{display:block;font-size:11.5px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-body span{display:block;color:var(--muted);font-size:9.5px;font-weight:700;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.mt-kind{width:4px;align-self:stretch;border-radius:999px;flex:none}
+
+/* ‏טופס הפגישה */
+.mt-sheet{position:fixed;inset:0;z-index:70;display:none}
+.mt-sheet.open{display:block}
+.mt-sheet-bg{position:absolute;inset:0;background:rgba(3,5,12,.72)}
+.mt-card{position:absolute;inset-inline:0;bottom:0;max-height:92vh;overflow:auto;
+  background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line2);
+  padding:16px 15px calc(16px + env(safe-area-inset-bottom,0px))}
+@media (min-width:720px){.mt-card{inset:auto 50% auto auto;transform:translateX(50%);top:6vh;bottom:auto;
+  width:460px;border-radius:20px;border:1px solid var(--line2)}}
+.mt-card h3{font-size:15px;font-weight:900;margin-bottom:14px}
+.mt-f{margin-bottom:11px}
+.mt-f label{display:block;color:var(--muted);font-size:10.5px;font-weight:800;margin-bottom:5px}
+.mt-f input,.mt-f select,.mt-f textarea{width:100%;min-height:44px;border-radius:12px;
+  border:1px solid var(--line);background:#101523;color:#fff;padding:0 12px;font-size:13px}
+.mt-f textarea{min-height:76px;padding:11px 12px;line-height:1.6;resize:vertical}
+.mt-two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mt-acts{display:flex;gap:8px;margin-top:15px}
+.mt-acts button{flex:1;min-height:46px;border-radius:13px;border:0;font-size:13px;font-weight:900}
+.mt-save{background:var(--purple);color:#fff}
+.mt-cancel{background:rgba(255,255,255,.06);color:var(--muted)}
+.mt-del{flex:0 0 auto!important;padding:0 15px;background:rgba(255,77,90,.14);color:#ff8d96}
+.mt-err{color:#ff9aa2;font-size:11px;font-weight:800;margin-top:9px;display:none}
+.mt-err.show{display:block}
 .tab .count{min-width:20px;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.06);font-size:9px}
 .qr-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 58px;align-items:center;gap:8px;padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.055);cursor:pointer}
 .qr-row:last-child{border-bottom:0}.qr-row:hover{background:rgba(255,255,255,.018)}
@@ -549,6 +644,7 @@ button.alert:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
 
 <div class="tabs">
   <button id="tabOverview" class="tab on">סקירה</button>
+  <button id="tabCal" class="tab">יומן <span class="count" id="tabCalCount">0</span></button>
   <button id="tabLeads" class="tab">לידים <span class="count" id="tabLeadsCount">0</span></button>
   <button id="tabQuiz" class="tab">שאלון <span class="count" id="tabQuizCount">0</span></button>
   <button id="tabPage" class="tab">דף הנחיתה <span class="count" id="tabPageCount">0</span></button>
@@ -596,6 +692,26 @@ button.alert:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
     <div id="ovTodo"></div>
   </div>
 
+</div>
+
+<div id="calPane" class="hidden">
+  <div class="cal-bar">
+    <div class="cal-seg">
+      <button type="button" data-cv="month" class="on">חודש</button>
+      <button type="button" data-cv="week">שבוע</button>
+      <button type="button" data-cv="day">יום</button>
+    </div>
+    <div class="cal-nav">
+      <button type="button" id="calPrev" aria-label="הקודם">›</button>
+      <button type="button" id="calToday" class="cal-today">היום</button>
+      <button type="button" id="calNext" aria-label="הבא">‹</button>
+    </div>
+  </div>
+  <div class="cal-head2">
+    <div class="cal-title" id="calTitle">—</div>
+    <button type="button" class="cal-add" id="calAdd">+ פגישה</button>
+  </div>
+  <div id="calBody"></div>
 </div>
 
 <div id="leadsPane" class="hidden">
@@ -765,6 +881,46 @@ button.alert:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
 
 </div>
 </section>
+
+<div class="mt-sheet" id="mtSheet" role="dialog" aria-modal="true" aria-labelledby="mtTitle">
+  <div class="mt-sheet-bg" data-close="1"></div>
+  <div class="mt-card">
+    <h3 id="mtTitle">פגישה חדשה</h3>
+    <div class="mt-f"><label for="mtWho">לקוח</label>
+      <select id="mtWho"></select></div>
+    <div class="mt-f" id="mtNameWrap"><label for="mtName">שם הלקוח</label>
+      <input id="mtName" type="text" placeholder="מי הלקוח?" autocomplete="off"></div>
+    <div class="mt-f"><label for="mtKind">סוג הפגישה</label>
+      <select id="mtKind">
+        <option value="intro">שיחת היכרות</option>
+        <option value="mapping">מיפוי כלכלי</option>
+        <option value="session" selected>פגישת ליווי</option>
+        <option value="other">אחר</option>
+      </select></div>
+    <div class="mt-f"><label for="mtDate">תאריך</label>
+      <input id="mtDate" type="date"></div>
+    <div class="mt-two">
+      <div class="mt-f"><label for="mtFrom">משעה</label><input id="mtFrom" type="time" step="300"></div>
+      <div class="mt-f"><label for="mtTo">עד שעה</label><input id="mtTo" type="time" step="300"></div>
+    </div>
+    <div class="mt-f"><label for="mtPlace">מיקום</label>
+      <input id="mtPlace" type="text" placeholder="כתובת, או זום" autocomplete="off"></div>
+    <div class="mt-f"><label for="mtStatus">סטטוס</label>
+      <select id="mtStatus">
+        <option value="planned">מתוכננת</option>
+        <option value="done">התקיימה</option>
+        <option value="cancelled">בוטלה</option>
+      </select></div>
+    <div class="mt-f"><label for="mtNotes">הערות</label>
+      <textarea id="mtNotes" maxlength="4000" placeholder="מה חשוב לזכור לפני הפגישה"></textarea></div>
+    <p class="mt-err" id="mtErr"></p>
+    <div class="mt-acts">
+      <button type="button" class="mt-save" id="mtSave">שמירה</button>
+      <button type="button" class="mt-cancel" data-close="1">ביטול</button>
+      <button type="button" class="mt-del hidden" id="mtDel">מחיקה</button>
+    </div>
+  </div>
+</div>
 
 <section id="detailView" class="detail-screen hidden">
   <header class="detail-topbar">
@@ -987,11 +1143,11 @@ function setError(el,msg){if(!msg){hide(el);el.textContent='';return}el.textCont
 function parts(iso){if(!iso)return{date:'—',time:'—',full:'—'};const d=new Date(iso);const date=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'numeric',year:'2-digit'}).format(d).replace(/\s/g,'');const time=new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);return{date,time,full:`${date} · ${time}`}}
 function statusLabel(s){return STATUS[s]?.label||'חדש'} function statusClass(s){return STATUS[s]?.cls||'status-new'}
 
-async function setLoggedIn(user){currentUser=user;$('adminEmail').textContent=user.email||'משתמש מורשה';hide($('loginView'));show($('appView'));show($('dashboardView'));hide($('detailView'));await Promise.all([loadLeads(),loadQuiz(),loadWa(),loadFunnel(),loadPage(),loadLinks(),loadIntake()]);markTabsLoaded();startRealtime();
+async function setLoggedIn(user){currentUser=user;$('adminEmail').textContent=user.email||'משתמש מורשה';hide($('loginView'));show($('appView'));show($('dashboardView'));hide($('detailView'));await Promise.all([loadLeads(),loadQuiz(),loadWa(),loadFunnel(),loadPage(),loadLinks(),loadIntake(),loadMeetings()]);markTabsLoaded();startRealtime();
   // Leads are the live part and realtime already pushes new ones; the rest
   // changes slowly and does not need a round trip every minute.
   if(!refreshTimer)refreshTimer=setInterval(loadLeads,60000);
-  if(!slowTimer)slowTimer=setInterval(()=>{loadQuiz();loadWa();loadFunnel();loadPage();loadLinks();loadIntake();markTabsLoaded()},300000)}
+  if(!slowTimer)slowTimer=setInterval(()=>{loadQuiz();loadWa();loadFunnel();loadPage();loadLinks();loadIntake();loadMeetings();markTabsLoaded()},300000)}
 function setLoggedOut(){currentUser=null;stopRealtime();hide($('appView'));show($('loginView'));if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null}if(slowTimer){clearInterval(slowTimer);slowTimer=null}}
 async function bootstrap(){const{data:{session}}=await supabase.auth.getSession();if(session?.user)await setLoggedIn(session.user);else setLoggedOut()}
 
@@ -1665,6 +1821,227 @@ function renderOverview(){
     todo.append(btn);
   }
 }
+
+/* ══ יומן הפגישות ═══════════════════════════════════════════
+   פגישות עסקיות בלבד · כל אחת שייכת לליד או לשם חופשי. השדה
+   follow_up_at שעל הליד נשאר תזכורת ואינו נוגע לכאן.           */
+let meetings=[], calView='month', calCursor=new Date(), calEditId=null;
+const MT_KIND={intro:{l:'שיחת היכרות',c:'var(--blue)'},mapping:{l:'מיפוי כלכלי',c:'var(--amber)'},
+  session:{l:'פגישת ליווי',c:'var(--purple)'},other:{l:'אחר',c:'var(--muted)'}};
+const MT_MINUTES={intro:20,mapping:90,session:60,other:60};
+const DOW=['א','ב','ג','ד','ה','ו','ש'];
+const CAL_H0=7, CAL_H1=22;
+
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const atMidnight=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const hhmm=iso=>{const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function mtWhoName(m){ if(m.lead_id){const l=leads.find(x=>x.id===m.lead_id); if(l)return l.name||'לקוח'} return m.client_name||'לקוח' }
+function mtOn(d){const k=dayKey(d);return meetings.filter(m=>dayKey(m.starts_at)===k)
+  .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))}
+
+async function loadMeetings(){
+  if(!currentUser)return;
+  const{data,error}=await fetchAll(()=>supabase.from('meetings').select('*').order('starts_at',{ascending:true}));
+  /* הטבלה נוצרת בהרצת מיגרציה ביד. עד שהיא תורץ הלשונית מציגה
+     הסבר במקום להיראות שבורה, ושאר הדשבורד אינו מושפע. */
+  if(error){meetings=null;renderCal();return}
+  meetings=data||[];renderCal();if($('ovBars'))renderOverview()
+}
+
+function calCard(m){
+  const btn=document.createElement('button'); btn.type='button';
+  btn.className='mt'+(m.status==='done'?' done':m.status==='cancelled'?' cancelled':'');
+  const bar=document.createElement('i'); bar.className='mt-kind';
+  bar.style.background=(MT_KIND[m.kind]||MT_KIND.other).c;
+  const t=document.createElement('span'); t.className='mt-time'; t.textContent=hhmm(m.starts_at);
+  const body=document.createElement('div'); body.className='mt-body';
+  const nm=document.createElement('b'); nm.textContent=mtWhoName(m);
+  const sub=document.createElement('span');
+  sub.textContent=[(MT_KIND[m.kind]||MT_KIND.other).l,m.place].filter(Boolean).join(' · ');
+  body.append(nm,sub); btn.append(bar,t,body);
+  btn.addEventListener('click',()=>openMt(m.id));
+  return btn;
+}
+
+function renderCal(){
+  const body=$('calBody'); if(!body)return;
+  $('tabCalCount').textContent=Array.isArray(meetings)?meetings.length:0;
+  body.replaceChildren();
+  if(meetings===null){
+    const e=document.createElement('div'); e.className='empty';
+    e.textContent='טבלת הפגישות עדיין לא קיימת במסד. יש להריץ את המיגרציה בעורך ה-SQL.';
+    body.append(e); $('calTitle').textContent='—'; return;
+  }
+  if(calView==='month')calMonth(body);
+  else if(calView==='week')calWeek(body);
+  else calDay(body);
+}
+
+function calMonth(body){
+  const y=calCursor.getFullYear(), mo=calCursor.getMonth();
+  $('calTitle').textContent=new Intl.DateTimeFormat('he-IL',{month:'long',year:'numeric'}).format(calCursor);
+  const dow=document.createElement('div'); dow.className='cal-dow';
+  for(const d of DOW){const sp=document.createElement('span');sp.textContent=d;dow.append(sp)}
+  const grid=document.createElement('div'); grid.className='cal-month';
+  const first=new Date(y,mo,1), start=addDays(first,-first.getDay());
+  const todayK=dayKey(new Date());
+  for(let i=0;i<42;i++){
+    const d=addDays(start,i), list=mtOn(d);
+    const cell=document.createElement('button'); cell.type='button';
+    cell.className='cal-day'+(d.getMonth()!==mo?' out':'')+(dayKey(d)===todayK?' today':'');
+    const n=document.createElement('b'); n.textContent=d.getDate();
+    const pips=document.createElement('div'); pips.className='cal-pips';
+    for(const m of list.slice(0,4)){const i2=document.createElement('i');i2.className='cal-pip';
+      i2.style.background=(MT_KIND[m.kind]||MT_KIND.other).c;pips.append(i2)}
+    cell.append(n,pips);
+    if(list.length>4){const more=document.createElement('span');more.className='cal-more';
+      more.textContent='+'+(list.length-4);cell.append(more)}
+    cell.addEventListener('click',()=>{calCursor=d;calView='day';syncCalSeg();renderCal()});
+    grid.append(cell);
+  }
+  body.append(dow,grid);
+}
+
+function calWeek(body){
+  const start=addDays(calCursor,-calCursor.getDay());
+  const end=addDays(start,6);
+  const f=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'long'});
+  $('calTitle').textContent=f.format(start)+' עד '+f.format(end);
+  const wrap=document.createElement('div'); wrap.className='cal-week';
+  const todayK=dayKey(new Date());
+  for(let i=0;i<7;i++){
+    const d=addDays(start,i), list=mtOn(d);
+    const box=document.createElement('div'); box.className='cal-wday'+(dayKey(d)===todayK?' today':'');
+    const head=document.createElement('div'); head.className='cal-wday-head';
+    const b=document.createElement('b');
+    b.textContent='יום '+DOW[d.getDay()]+' · '+d.getDate()+'.'+(d.getMonth()+1);
+    const cnt=document.createElement('span');
+    cnt.textContent=list.length?list.length+' פגישות':'פנוי';
+    head.append(b,cnt); box.append(head);
+    for(const m of list)box.append(calCard(m));
+    wrap.append(box);
+  }
+  body.append(wrap);
+}
+
+function calDay(body){
+  $('calTitle').textContent=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long'}).format(calCursor);
+  const list=mtOn(calCursor);
+  const box=document.createElement('div'); box.className='cal-hours';
+  for(let h=CAL_H0;h<=CAL_H1;h++){
+    const row=document.createElement('div'); row.className='cal-hour';
+    const lab=document.createElement('span'); lab.textContent=String(h).padStart(2,'0')+':00';
+    const cell=document.createElement('div');
+    for(const m of list){const d=new Date(m.starts_at);
+      if(d.getHours()===h||(h===CAL_H0&&d.getHours()<CAL_H0)||(h===CAL_H1&&d.getHours()>CAL_H1))cell.append(calCard(m))}
+    row.append(lab,cell); box.append(row);
+  }
+  body.append(box);
+  /* קו "עכשיו" · רק ביום שהוא באמת היום, ורק בתוך טווח השעות */
+  const now=new Date();
+  if(dayKey(now)===dayKey(calCursor)){
+    const mins=now.getHours()*60+now.getMinutes(), from=CAL_H0*60, to=(CAL_H1+1)*60;
+    if(mins>=from&&mins<=to){
+      const line=document.createElement('div'); line.className='cal-now';
+      line.style.top=((mins-from)/(to-from)*100)+'%';
+      box.style.position='relative'; box.append(line);
+    }
+  }
+}
+
+function syncCalSeg(){
+  for(const b of document.querySelectorAll('.cal-seg button'))b.classList.toggle('on',b.dataset.cv===calView);
+}
+
+/* ── טופס הפגישה ── */
+function fillWho(sel){
+  const who=$('mtWho'); who.replaceChildren();
+  const blank=document.createElement('option'); blank.value=''; blank.textContent='לקוח חדש (שם חופשי)';
+  who.append(blank);
+  for(const l of [...leads].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'he'))){
+    const op=document.createElement('option'); op.value=l.id; op.textContent=(l.name||'ללא שם')+' · '+(l.phone||'');
+    who.append(op);
+  }
+  who.value=sel||'';
+  $('mtNameWrap').classList.toggle('hidden',!!who.value);
+}
+
+function openMt(id,preset){
+  if(meetings===null){toast('צריך להריץ את המיגרציה קודם','bad');return}
+  calEditId=id||null;
+  const m=id?meetings.find(x=>x.id===id):null;
+  $('mtTitle').textContent=m?'עריכת פגישה':'פגישה חדשה';
+  $('mtDel').classList.toggle('hidden',!m);
+  setError($('mtErr'),'');$('mtErr').classList.remove('show');
+  const start=m?new Date(m.starts_at):(preset||new Date());
+  /* ‏פגישה חדשה נפתחת על שעה עגולה · ‏15:37 אינו מועד שקובעים */
+  if(!m){start.setMinutes(0,0,0);start.setHours(Math.max(CAL_H0,Math.min(CAL_H1,start.getHours()+1)))}
+  const end=m?new Date(m.ends_at):new Date(start.getTime()+MT_MINUTES.session*60000);
+  fillWho(m?m.lead_id:'');
+  $('mtName').value=m?(m.client_name||''):'';
+  $('mtKind').value=m?m.kind:'session';
+  $('mtDate').value=dayKey(start);
+  $('mtFrom').value=hhmm(start); $('mtTo').value=hhmm(end);
+  $('mtPlace').value=m?(m.place||''):'';
+  $('mtStatus').value=m?m.status:'planned';
+  $('mtNotes').value=m?(m.notes||''):'';
+  $('mtSheet').classList.add('open'); document.body.classList.add('locked');
+}
+function closeMt(){$('mtSheet').classList.remove('open');document.body.classList.remove('locked');calEditId=null}
+
+function mtFail(msg){const e=$('mtErr');e.textContent=msg;e.classList.add('show')}
+
+async function saveMt(){
+  const leadId=$('mtWho').value||null;
+  const name=$('mtName').value.trim();
+  if(!leadId&&!name)return mtFail('צריך לבחור לקוח קיים או לכתוב שם.');
+  const date=$('mtDate').value, from=$('mtFrom').value, to=$('mtTo').value;
+  if(!date||!from||!to)return mtFail('צריך תאריך, שעת התחלה ושעת סיום.');
+  const starts=new Date(date+'T'+from), ends=new Date(date+'T'+to);
+  if(isNaN(starts)||isNaN(ends))return mtFail('התאריך או השעה אינם תקינים.');
+  if(ends<=starts)return mtFail('שעת הסיום צריכה להיות אחרי ההתחלה.');
+  const row={lead_id:leadId,client_name:leadId?null:name,
+    title:leadId?(leads.find(l=>l.id===leadId)?.name||'פגישה'):name,
+    starts_at:starts.toISOString(),ends_at:ends.toISOString(),
+    kind:$('mtKind').value,place:$('mtPlace').value.trim()||null,
+    status:$('mtStatus').value,notes:$('mtNotes').value.trim()||null};
+  const btn=$('mtSave'); btn.disabled=true; btn.textContent='שומר...';
+  const q=calEditId?supabase.from('meetings').update(row).eq('id',calEditId)
+                   :supabase.from('meetings').insert(row);
+  const{error}=await q;
+  btn.disabled=false; btn.textContent='שמירה';
+  if(error){console.error(error);return mtFail('השמירה נכשלה. אפשר לנסות שוב.')}
+  closeMt(); await loadMeetings(); toast(calEditId?'הפגישה עודכנה':'הפגישה נוספה');
+}
+
+async function delMt(){
+  if(!calEditId)return;
+  if(!confirm('למחוק את הפגישה?'))return;
+  const{error}=await supabase.from('meetings').delete().eq('id',calEditId);
+  if(error){console.error(error);return mtFail('המחיקה נכשלה.')}
+  closeMt(); await loadMeetings(); toast('הפגישה נמחקה');
+}
+
+for(const b of document.querySelectorAll('.cal-seg button'))
+  b.addEventListener('click',()=>{calView=b.dataset.cv;syncCalSeg();renderCal()});
+$('calPrev').addEventListener('click',()=>{
+  calCursor=calView==='month'?new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1)
+    :addDays(calCursor,calView==='week'?-7:-1); renderCal()});
+$('calNext').addEventListener('click',()=>{
+  calCursor=calView==='month'?new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1)
+    :addDays(calCursor,calView==='week'?7:1); renderCal()});
+$('calToday').addEventListener('click',()=>{calCursor=new Date();renderCal()});
+$('calAdd').addEventListener('click',()=>openMt(null,calView==='month'?null:new Date(calCursor)));
+$('mtWho').addEventListener('change',()=>$('mtNameWrap').classList.toggle('hidden',!!$('mtWho').value));
+$('mtKind').addEventListener('change',()=>{
+  const from=$('mtFrom').value; if(!from)return;
+  const d=new Date('2000-01-01T'+from); d.setMinutes(d.getMinutes()+(MT_MINUTES[$('mtKind').value]||60));
+  $('mtTo').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')});
+$('mtSave').addEventListener('click',saveMt);
+$('mtDel').addEventListener('click',delMt);
+for(const el of document.querySelectorAll('#mtSheet [data-close]'))el.addEventListener('click',closeMt);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mtSheet').classList.contains('open'))closeMt()});
 
 function syncSelection(){const n=selectedIds.size;$('bulkCount').textContent=`${n} נבחרו`;$('bulkBar').classList.toggle('show',n>0);const ids=filtered().map(l=>l.id);$('selectAll').checked=ids.length>0&&ids.every(id=>selectedIds.has(id))}
 function render(){
@@ -2544,24 +2921,25 @@ $('ikDelete').addEventListener('click',()=>{
   show($('deleteConfirmBackdrop'));document.body.classList.add('locked');
 });
 
-const PANES={overview:'overviewPane',leads:'leadsPane',quiz:'quizPane',page:'pagePane',links:'linksPane',intake:'intakePane'};
-const TABS={overview:'tabOverview',leads:'tabLeads',quiz:'tabQuiz',page:'tabPage',links:'tabLinks',intake:'tabIntake'};
+const PANES={overview:'overviewPane',cal:'calPane',leads:'leadsPane',quiz:'quizPane',page:'pagePane',links:'linksPane',intake:'intakePane'};
+const TABS={overview:'tabOverview',cal:'tabCal',leads:'tabLeads',quiz:'tabQuiz',page:'tabPage',links:'tabLinks',intake:'tabIntake'};
 // Realtime carries new leads and nothing else, so the panels behind the two
 // slower tabs are only refetched on login, on the refresh button, and once
 // every five minutes. Opening a tab is a request to see what is in it now,
 // not what it held when the timer last ran. The floor keeps flipping between
 // tabs from costing a query per tap.
-const tabLoaded={quiz:0,page:0,links:0,intake:0};
+const tabLoaded={quiz:0,page:0,links:0,intake:0,cal:0};
 function freshenTab(which){
   if(!(which in tabLoaded))return;
   if(Date.now()-tabLoaded[which]<30000)return;
   tabLoaded[which]=Date.now();
-  if(which==='quiz'){loadQuiz();loadFunnel()}
+  if(which==='cal'){loadMeetings()}
+  else if(which==='quiz'){loadQuiz();loadFunnel()}
   else if(which==='intake'){loadIntake()}
   else if(which==='links'){loadLinks()}
   else{loadPage()}
 }
-function markTabsLoaded(){const n=Date.now();tabLoaded.quiz=n;tabLoaded.page=n;tabLoaded.links=n;tabLoaded.intake=n}
+function markTabsLoaded(){const n=Date.now();tabLoaded.quiz=n;tabLoaded.page=n;tabLoaded.links=n;tabLoaded.intake=n;tabLoaded.cal=n}
 
 function setTab(which){
   if(!PANES[which])which='overview';
