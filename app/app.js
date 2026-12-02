@@ -1739,7 +1739,7 @@ function renderBal() {
    ‏שתמיד נכונים ואף פעם לא מתיישנים.
 
    ‏2. אין המלצה שמצריכה רישיון. אין "כדאי להשקיע", אין דירוג
-   ‏בין מוצרים פיננסיים, ואין תחזית. ניהול תקציב ביתי הוא לא
+   ‏בין מוצרים כלכליים, ואין תחזית. ניהול תקציב ביתי הוא לא
    ‏ייעוץ השקעות, והגבול הזה נשמר בכל שורה.
 
    ‏המפתח: קטגוריות המערכת לפי key, וקטגוריה שהמשתמש הוסיף
@@ -3687,7 +3687,7 @@ function renderAssets() {
   /* ── המספר, והבטחה להסביר אותו ── */
   const head = el('button', 'worth');
   head.type = 'button';
-  head.append(el('span', 'k', 'השווי הפיננסי שלי'));
+  head.append(el('span', 'k', 'השווי הכלכלי שלי'));
   const v = el('span', 'v money' + (worth < 0 ? ' neg' : ''));
   setMoney(v, worth, true);
   head.append(v);
@@ -3702,7 +3702,7 @@ function renderAssets() {
   sv.append(pa); how.append(sv);
   head.append(how);
   head.setAttribute('aria-label',
-    `השווי הפיננסי שלכם ${fmt(worth)}. לחיצה מראה ממה הוא מורכב.`);
+    `השווי הכלכלי שלכם ${fmt(worth)}. לחיצה מראה ממה הוא מורכב.`);
   head.addEventListener('click', openWorth);
   box.append(head);
 
@@ -3793,7 +3793,7 @@ function openWorth() {
   if (debts) minus('פחות הלוואות על הנכסים', debts);
   if (debtTotal()) minus('פחות שאר החובות', debtTotal());
 
-  line('השווי הפיננסי שלי', netWorth(), 'total');
+  line('השווי הכלכלי שלי', netWorth(), 'total');
   openSheet($('worthSheet'));
 }
 $('worthClose').addEventListener('click', closeSheet);
@@ -4706,7 +4706,7 @@ let yearPicked = null;
 
 /* ‏גרף מנייתי: ציר זמן אופקי, סכום אנכי, וקו שצבעו נקבע לפי
    ‏הכיוון. הזמן רץ משמאל לימין גם בדף ימני · זאת המוסכמה שכל
-   ‏גרף פיננסי בעולם משתמש בה, והיפוך שלה היה מבלבל יותר ממה
+   ‏גרף כלכלי בעולם משתמש בה, והיפוך שלה היה מבלבל יותר ממה
    ‏שהוא פותר.
 
    ‏SVG ולא ספרייה: ‏cdn.jsdelivr חסום מהסביבה הזאת, ה-CSP מרשה
