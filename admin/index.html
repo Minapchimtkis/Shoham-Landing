@@ -193,6 +193,30 @@ textarea.input{min-height:110px;padding:12px;resize:vertical;line-height:1.6}
   -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-bottom:2px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs .tab{flex:0 0 auto;scroll-snap-align:center}
+
+/* ══ ‏פריסת מחשב · ‏ניווט בעמודה קבועה מימין ═══════════════
+   ‏בטלפון הלשוניות נשארות שורה שנגללת · ‏שם אין רוחב לעמודה.
+   ‏מ-1024 ומעלה יש, והניווט מפסיק לגזול גובה מהתוכן ונשאר על
+   ‏המסך בזמן גלילה. ═══════════════════════════════════════ */
+@media (min-width:1024px){
+  #dashboardView{
+    display:grid;
+    grid-template-columns:236px minmax(0,1fr);
+    grid-template-areas:"nav top" "nav main";
+    column-gap:22px;
+    align-items:start;
+  }
+  .topbar{grid-area:top}
+  .tabs{grid-area:nav;flex-direction:column;gap:5px;overflow:visible;margin-bottom:0;
+    position:sticky;top:18px;padding:0}
+  .panes{grid-area:main;min-width:0}
+  .tabs .tab{width:100%;justify-content:flex-start;padding:0 13px;min-height:46px;font-size:12.5px}
+  .tabs .tab .count{margin-inline-start:auto}
+  /* ‏הסקירה מתפרשת לשתי עמודות · ‏הגרפים צרים מדי לבדם ברוחב כזה */
+  #overviewPane .ov-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  #overviewPane .ov-split>.ov-card{margin-bottom:0}
+  #overviewPane .ov-split{margin-bottom:12px}
+}
 .tab{min-height:43px;padding:0 6px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#b8c0d0;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .tab.on{color:#dacaff;border-color:rgba(139,92,246,.36);background:rgba(139,92,246,.1)}
 
@@ -247,6 +271,28 @@ textarea.input{min-height:110px;padding:12px;resize:vertical;line-height:1.6}
 .ov-todo-name{flex:1;min-width:0;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ov-todo-tag{font-size:9.5px;font-weight:900;padding:3px 7px;border-radius:999px;white-space:nowrap}
 .ov-empty{color:var(--muted2);font-size:11px;font-weight:700;text-align:center;padding:14px 0}
+
+/* ‏ברכה · ‏משפט אחד שאומר מה מצב העסק ברגע הזה */
+.ov-greet{margin-bottom:16px}
+.ov-greet h2{font-size:21px;font-weight:900;letter-spacing:-.4px;margin-bottom:5px}
+.ov-greet p{color:var(--muted);font-size:12px;font-weight:600;line-height:1.6}
+.ov-greet p b{color:#cfc0ff;font-weight:900}
+
+/* ‏מחכה לך · ‏כל כרטיס הוא דבר אחד שאפשר לעשות עכשיו.
+   ‏רשימה מספרת מה קרה · ‏כרטיס עם כפתור גורם לזה לקרות. */
+.ov-waits{display:grid;gap:9px;margin-bottom:16px}
+@media (min-width:720px){.ov-waits{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}}
+.ov-wait{border:1px solid var(--line2);border-radius:16px;padding:13px 13px 12px;
+  display:flex;flex-direction:column;gap:8px;text-align:right}
+.ov-wait-top{display:flex;align-items:center;gap:7px}
+.ov-wait-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  font-size:9.5px;font-weight:900}
+.ov-wait-chip i{width:6px;height:6px;border-radius:50%}
+.ov-wait b{font-size:13.5px;font-weight:900;line-height:1.45}
+.ov-wait p{color:var(--muted);font-size:11px;font-weight:600;line-height:1.6;flex:1}
+.ov-wait button{align-self:flex-start;min-height:36px;padding:0 15px;border-radius:11px;border:0;
+  color:#fff;font-size:11.5px;font-weight:900}
+.ov-wait button:active{opacity:.82}
 .tab .count{min-width:20px;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.06);font-size:9px}
 .qr-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 58px;align-items:center;gap:8px;padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.055);cursor:pointer}
 .qr-row:last-child{border-bottom:0}.qr-row:hover{background:rgba(255,255,255,.018)}
@@ -510,7 +556,16 @@ button.alert:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
   <button id="tabIntake" class="tab">שאלוני היכרות <span class="count" id="tabIntakeCount">0</span></button>
 </div>
 
+<div class="panes">
+
 <div id="overviewPane">
+
+  <div class="ov-greet">
+    <h2 id="ovHello">—</h2>
+    <p id="ovSub">—</p>
+  </div>
+
+  <div class="ov-waits" id="ovWaits"></div>
 
   <section class="stats">
     <div class="stat"><div class="stat-top"><i class="stat-dot" style="background:var(--purple)"></i>החודש</div><b id="ovMonth">0</b><small>לידים חדשים</small></div>
@@ -524,14 +579,16 @@ button.alert:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
     <div class="ov-bars" id="ovBars"></div>
   </div>
 
-  <div class="ov-card">
-    <div class="ov-head"><b>מאיפה הם מגיעים</b><span id="ovSrcTotal">—</span></div>
-    <div id="ovSources"></div>
-  </div>
+  <div class="ov-split">
+    <div class="ov-card">
+      <div class="ov-head"><b>מאיפה הם מגיעים</b><span id="ovSrcTotal">—</span></div>
+      <div id="ovSources"></div>
+    </div>
 
-  <div class="ov-card">
-    <div class="ov-head"><b>הדרך מצפייה ללקוח</b><span>כל הזמן</span></div>
-    <div id="ovFunnel"></div>
+    <div class="ov-card">
+      <div class="ov-head"><b>הדרך מצפייה ללקוח</b><span>כל הזמן</span></div>
+      <div id="ovFunnel"></div>
+    </div>
   </div>
 
   <div class="ov-card">
@@ -704,6 +761,8 @@ button.alert:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
     <div id="ikEmpty" class="empty hidden">אין עדיין שאלוני היכרות</div>
     <div id="ikList"></div>
   </div>
+</div>
+
 </div>
 </section>
 
@@ -1459,6 +1518,59 @@ function weekStart(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDat
 function renderOverview(){
   if(!$('ovBars'))return;
   const now=new Date();
+
+  /* ‏ברכה · ‏השעה קובעת את הפתיח, והמשפט שאחריה אומר רק
+     ‏מה שנכון עכשיו. "הכול רגוע" עדיף על רשימת אפסים. */
+  const h=now.getHours();
+  const hello=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+  $('ovHello').textContent=hello+', שוהם';
+  const dateTxt=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long'}).format(now);
+  const nNew=leads.filter(l=>(l.status||'new')==='new').length;
+  const nDue=leads.filter(l=>fuState(l.follow_up_at)==='due').length;
+  const nToday=leads.filter(l=>fuState(l.follow_up_at)==='soon').length;
+  const bits=[];
+  if(nNew)bits.push(nNew+' לידים ממתינים');
+  if(nDue)bits.push(nDue+' תזכורות באיחור');
+  if(nToday)bits.push(nToday+' תזכורות להיום');
+  $('ovSub').innerHTML=dateTxt+'. '+(bits.length?bits.join(' · ')+'.':'הכול מטופל כרגע.');
+
+  /* ‏מחכה לך · ‏עד שלושה דברים, לפי דחיפות */
+  const waits=$('ovWaits'); waits.replaceChildren();
+  const cards=[];
+  if(nDue)cards.push({tone:'var(--red)',chip:'תזכורות',
+    title:nDue===1?'תזכורת אחת עברה את זמנה':nDue+' תזכורות עברו את זמנן',
+    body:'קבעת לחזור אליהם והמועד חלף. זה הדבר הכי דחוף במסך הזה.',
+    cta:'לטפל עכשיו',act:()=>{const l=leads.filter(x=>fuState(x.follow_up_at)==='due')
+      .sort((a,b)=>new Date(a.follow_up_at)-new Date(b.follow_up_at))[0]; if(l)openLead(l.id)}});
+  if(nNew)cards.push({tone:'var(--purple)',chip:'לידים',
+    title:nNew===1?'ליד אחד עדיין לא נענה':nNew+' לידים עדיין לא נענו',
+    body:'אף אחד מהם לא קיבל ממך תשובה. הוותיק ביותר ממתין הכי הרבה זמן.',
+    cta:'לפתוח את הוותיק',act:()=>{const l=leads.filter(x=>(x.status||'new')==='new')
+      .sort((a,b)=>new Date(a.created_at)-new Date(b.created_at))[0]; if(l)openLead(l.id)}});
+  if(nToday)cards.push({tone:'var(--amber)',chip:'היום',
+    title:nToday===1?'תזכורת אחת להיום':nToday+' תזכורות להיום',
+    body:'קבעת לחזור אליהם לפני סוף היום.',
+    cta:'לראות',act:()=>setTab('leads')});
+  if(!cards.length)cards.push({tone:'var(--green)',chip:'רגוע',
+    title:'אין שום דבר שממתין לך',
+    body:'כל הלידים טופלו ואין תזכורות פתוחות. זה הזמן להביא עוד.',
+    cta:'לראות את המשפך',act:()=>setTab('page')});
+  for(const c of cards.slice(0,3)){
+    const card=document.createElement('div'); card.className='ov-wait';
+    card.style.background='color-mix(in srgb, '+c.tone+' 9%, transparent)';
+    card.style.borderColor='color-mix(in srgb, '+c.tone+' 28%, transparent)';
+    const top=document.createElement('div'); top.className='ov-wait-top';
+    const chip=document.createElement('span'); chip.className='ov-wait-chip';
+    chip.style.color=c.tone; chip.style.background='rgba(255,255,255,.06)';
+    const dot=document.createElement('i'); dot.style.background=c.tone;
+    const ct=document.createElement('span'); ct.textContent=c.chip; chip.append(dot,ct); top.append(chip);
+    const t=document.createElement('b'); t.textContent=c.title;
+    const body=document.createElement('p'); body.textContent=c.body;
+    const btn=document.createElement('button'); btn.type='button'; btn.textContent=c.cta;
+    btn.style.background=c.tone; if(c.tone==='var(--amber)')btn.style.color='#2a1c02';
+    btn.addEventListener('click',c.act);
+    card.append(top,t,body,btn); waits.append(card);
+  }
 
   /* ‏ארבעת המספrים שלמעלה */
   const mStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
