@@ -1825,7 +1825,7 @@ function renderOverview(){
 /* ══ יומן הפגישות ═══════════════════════════════════════════
    פגישות עסקיות בלבד · כל אחת שייכת לליד או לשם חופשי. השדה
    follow_up_at שעל הליד נשאר תזכורת ואינו נוגע לכאן.           */
-let meetings=[], calView='month', calCursor=new Date(), calEditId=null;
+let meetings=[], calView='month', calCursor=new Date(), calEditId=null, calErr=null;
 const MT_KIND={intro:{l:'שיחת היכרות',c:'var(--blue)'},mapping:{l:'מיפוי כלכלי',c:'var(--amber)'},
   session:{l:'פגישת ליווי',c:'var(--purple)'},other:{l:'אחר',c:'var(--muted)'}};
 const MT_MINUTES={intro:20,mapping:90,session:60,other:60};
@@ -1843,9 +1843,12 @@ function mtOn(d){const k=dayKey(d);return meetings.filter(m=>dayKey(m.starts_at)
 async function loadMeetings(){
   if(!currentUser)return;
   const{data,error}=await fetchAll(()=>supabase.from('meetings').select('*').order('starts_at',{ascending:true}));
-  /* הטבלה נוצרת בהרצת מיגרציה ביד. עד שהיא תורץ הלשונית מציגה
-     הסבר במקום להיראות שבורה, ושאר הדשבורד אינו מושפע. */
-  if(error){meetings=null;renderCal();return}
+  /* ‏הטבלה נוצרת בהרצת מיגרציה ביד, ולכן כישלון כאן הוא מצב צפוי.
+     ‏אבל "צריך להריץ מיגרציה" אינו נכון לכל כישלון · ‏טבלה שקיימת
+     ‏וחסומה בהרשאות, ומטמון סכמה שעוד לא התרענן, נראים אחרת לגמרי
+     ‏ומתוקנים אחרת. ההודעה אומרת מה באמת קרה. */
+  if(error){meetings=null;calErr=error;console.error('meetings:',error);renderCal();return}
+  calErr=null;
   meetings=data||[];renderCal();if($('ovBars'))renderOverview()
 }
 
@@ -1869,8 +1872,18 @@ function renderCal(){
   $('tabCalCount').textContent=Array.isArray(meetings)?meetings.length:0;
   body.replaceChildren();
   if(meetings===null){
+    const code=String(calErr&&calErr.code||''), msg=String(calErr&&calErr.message||'');
+    let why;
+    if(code==='42P01'||/does not exist|schema cache/i.test(msg))
+      why='טבלת הפגישות אינה קיימת במסד, או שהמסד עוד לא רענן את הסכמה. '+
+          'אם כבר הרצת את המיגרציה, יש להריץ בעורך ה-SQL את השורה: '+
+          "notify pgrst, 'reload schema';";
+    else if(code==='42501'||/permission|rls|policy/i.test(msg))
+      why='הטבלה קיימת אבל המשתמש הזה אינו ברשימת הצוות, ולכן ההרשאות חוסמות אותו.';
+    else
+      why='לא ניתן לטעון את הפגישות'+(msg?' · '+msg:'.');
     const e=document.createElement('div'); e.className='empty';
-    e.textContent='טבלת הפגישות עדיין לא קיימת במסד. יש להריץ את המיגרציה בעורך ה-SQL.';
+    e.style.lineHeight='1.7'; e.textContent=why;
     body.append(e); $('calTitle').textContent='—'; return;
   }
   if(calView==='month')calMonth(body);
