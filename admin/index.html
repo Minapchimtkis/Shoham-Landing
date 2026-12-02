@@ -187,12 +187,66 @@ textarea.input{min-height:110px;padding:12px;resize:vertical;line-height:1.6}
 @media(max-width:340px){.fu-row{grid-template-columns:minmax(0,1fr)}.fu-clear{width:100%}}
 
 /* ===== תוצאות שאלון ===== */
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}
-/* ‏ארבע לשוניות בשורה אחת נדחסות מתחת ל-44 פיקסל ברוחב טלפון,
-   ‏ושתי שורות של שתיים קריאות יותר מכיתוב שנחתך. */
-@media (min-width:560px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* ‏שש לשוניות לא נכנסות לרשת · ‏שורה אחת שנגללת לרוחב מחזיקה כל
+   ‏מספר שלהן בגובה קבוע, והלשונית הפעילה נגררת למרכז בעצמה. */
+.tabs{display:flex;gap:7px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{flex:0 0 auto;scroll-snap-align:center}
 .tab{min-height:43px;padding:0 6px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#b8c0d0;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .tab.on{color:#dacaff;border-color:rgba(139,92,246,.36);background:rgba(139,92,246,.1)}
+
+/* ══ ‏סקירה · ‏מסך הבית של העסק ═══════════════════════════
+   ‏הכרטיסים כאן מצוירים ב-HTML ולא בספריית גרפים · ‏אותה
+   ‏החלטה שכבר נלקחה בקובץ הזה עבור ייצוא האקסל. גרף של שתים
+   ‏עשרה עמודות לא מצדיק מאתיים קילובייט שיורדים לפני שרואים
+   ‏מספר אחד. ══════════════════════════════════════════════ */
+.ov-card{border:1px solid var(--line);border-radius:17px;padding:15px 14px 13px;margin-bottom:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.014))}
+.ov-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ov-head b{font-size:13.5px;font-weight:900}
+.ov-head span{color:var(--muted2);font-size:10px;font-weight:700}
+
+/* ‏עמודות לפי שבוע */
+/* ‏התוויות רחבות מהעמודה שמתחתיה · ‏הן גולשות החוצה בכוונה
+   ‏ומרופדות משני הצדדים, אחרת הראשונה והאחרונה נחתכות בקצה. */
+.ov-bars{display:flex;align-items:flex-end;gap:5px;height:118px;margin-bottom:2px;padding:0 10px}
+.ov-bar{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px}
+.ov-bar i{display:block;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--purple),rgba(109,66,218,.5));
+  min-height:3px;transition:height .5s cubic-bezier(.22,1,.36,1)}
+.ov-bar.now i{background:linear-gradient(180deg,#a78bfa,var(--purple))}
+.ov-bar u{display:block;height:12px;line-height:12px;text-align:center;font-style:normal;
+  text-decoration:none;color:var(--muted2);font-size:8.5px;font-weight:800;white-space:nowrap;overflow:visible}
+.ov-bar em{display:block;text-align:center;font-style:normal;font-size:10px;font-weight:900;color:var(--text);height:12px}
+.ov-foot{display:flex;justify-content:space-between;color:var(--muted2);font-size:9.5px;font-weight:700}
+
+/* ‏פסים אופקיים · ‏מקורות */
+.ov-row{display:grid;grid-template-columns:78px 1fr 42px;align-items:center;gap:9px;margin-bottom:9px}
+.ov-row:last-child{margin-bottom:0}
+.ov-row>span{color:var(--muted);font-size:10.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-track{height:9px;border-radius:999px;background:rgba(255,255,255,.055);overflow:hidden}
+.ov-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple),#a78bfa);
+  transition:width .55s cubic-bezier(.22,1,.36,1)}
+.ov-row>b{font-size:11.5px;font-weight:900;text-align:left;font-variant-numeric:tabular-nums}
+
+/* ‏משפך */
+.ov-fn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--line)}
+.ov-fn:last-child{border-bottom:0}
+.ov-fn-name{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:800}
+.ov-fn-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.ov-fn-val{display:flex;align-items:baseline;gap:7px}
+.ov-fn-val b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.ov-fn-val small{color:var(--muted2);font-size:9.5px;font-weight:800;min-width:30px;text-align:left}
+
+/* ‏דורש טיפול */
+.ov-todo{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:10px 2px;
+  border:0;border-bottom:1px solid var(--line);background:none;color:var(--text)}
+.ov-todo:last-child{border-bottom:0}
+.ov-todo-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.ov-todo-name{flex:1;min-width:0;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-todo-tag{font-size:9.5px;font-weight:900;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.ov-empty{color:var(--muted2);font-size:11px;font-weight:700;text-align:center;padding:14px 0}
 .tab .count{min-width:20px;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.06);font-size:9px}
 .qr-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 58px;align-items:center;gap:8px;padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.055);cursor:pointer}
 .qr-row:last-child{border-bottom:0}.qr-row:hover{background:rgba(255,255,255,.018)}
@@ -448,14 +502,46 @@ button.alert:hover{border-color:var(--line2);background:rgba(255,255,255,.045)}
 </header>
 
 <div class="tabs">
-  <button id="tabLeads" class="tab on">לידים <span class="count" id="tabLeadsCount">0</span></button>
+  <button id="tabOverview" class="tab on">סקירה</button>
+  <button id="tabLeads" class="tab">לידים <span class="count" id="tabLeadsCount">0</span></button>
   <button id="tabQuiz" class="tab">שאלון <span class="count" id="tabQuizCount">0</span></button>
   <button id="tabPage" class="tab">דף הנחיתה <span class="count" id="tabPageCount">0</span></button>
   <button id="tabLinks" class="tab">דף קישורים <span class="count" id="tabLinksCount">0</span></button>
   <button id="tabIntake" class="tab">שאלוני היכרות <span class="count" id="tabIntakeCount">0</span></button>
 </div>
 
-<div id="leadsPane">
+<div id="overviewPane">
+
+  <section class="stats">
+    <div class="stat"><div class="stat-top"><i class="stat-dot" style="background:var(--purple)"></i>החודש</div><b id="ovMonth">0</b><small>לידים חדשים</small></div>
+    <div class="stat"><div class="stat-top"><i class="stat-dot" style="background:var(--amber)"></i>ממתינים</div><b id="ovWaiting">0</b><small>לא טופלו</small></div>
+    <div class="stat"><div class="stat-top"><i class="stat-dot" style="background:var(--green)"></i>לקוחות</div><b id="ovClients">0</b><small>נסגרו</small></div>
+    <div class="stat"><div class="stat-top"><i class="stat-dot" style="background:var(--blue)"></i>המרה</div><b id="ovRate">—</b><small>מליד ללקוח</small></div>
+  </section>
+
+  <div class="ov-card">
+    <div class="ov-head"><b>לידים לפי שבוע</b><span id="ovTrend">—</span></div>
+    <div class="ov-bars" id="ovBars"></div>
+  </div>
+
+  <div class="ov-card">
+    <div class="ov-head"><b>מאיפה הם מגיעים</b><span id="ovSrcTotal">—</span></div>
+    <div id="ovSources"></div>
+  </div>
+
+  <div class="ov-card">
+    <div class="ov-head"><b>הדרך מצפייה ללקוח</b><span>כל הזמן</span></div>
+    <div id="ovFunnel"></div>
+  </div>
+
+  <div class="ov-card">
+    <div class="ov-head"><b>דורש טיפול</b><span id="ovTodoCount">—</span></div>
+    <div id="ovTodo"></div>
+  </div>
+
+</div>
+
+<div id="leadsPane" class="hidden">
 <section class="alerts">
   <button type="button" class="alert hidden" id="backupNote" title="לחיצה מורידה עותק מלא של כל הלידים"><span class="alert-label"><i class="stat-dot" style="background:var(--amber)"></i>גיבוי אחרון</span><span class="alert-value" id="backupNoteText">—</span></button>
   <div class="alert alert-info hidden" id="waNote"><span class="alert-label"><i class="stat-dot" style="background:var(--green)"></i>וואטסאפ ללא פרטים · היום</span><span class="alert-value"><b id="waNoteCount">0</b></span></div>
@@ -1362,7 +1448,112 @@ function leadsSince(days){
   return leads.filter(l=>new Date(l.created_at).getTime()>=cut).length;
 }
 
-function updateStats(){const ppl=peopleCount();$('tabLeadsCount').textContent=ppl;$('statTotal').textContent=ppl;$('statNew').textContent=leads.filter(l=>(l.status||'new')==='new').length;$('statContacted').textContent=leads.filter(l=>l.status==='contacted').length;$('statClosed').textContent=leads.filter(l=>l.status==='closed').length;$('statResponse').textContent=medianResponse();$('statWeek').textContent=leadsSince(7);renderBackupNote()}
+function updateStats(){renderOverview();const ppl=peopleCount();$('tabLeadsCount').textContent=ppl;$('statTotal').textContent=ppl;$('statNew').textContent=leads.filter(l=>(l.status||'new')==='new').length;$('statContacted').textContent=leads.filter(l=>l.status==='contacted').length;$('statClosed').textContent=leads.filter(l=>l.status==='closed').length;$('statResponse').textContent=medianResponse();$('statWeek').textContent=leadsSince(7);renderBackupNote()}
+/* ══ ‏סקירה ═══════════════════════════════════════════════
+   ‏נבנית מהלידים שכבר בזיכרון · ‏בלי שאילתה נוספת. ראש
+   ‏המשפך מגיע מ-pageCounts אם לשונית הדף כבר נטענה, ואם לא,
+   ‏השורה פשוט לא מוצגת במקום להציג אפס שהוא שקר. */
+const OV_WEEKS=12;
+function weekStart(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}
+
+function renderOverview(){
+  if(!$('ovBars'))return;
+  const now=new Date();
+
+  /* ‏ארבעת המספrים שלמעלה */
+  const mStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  const month=leads.filter(l=>new Date(l.created_at).getTime()>=mStart).length;
+  const waiting=leads.filter(l=>(l.status||'new')==='new').length;
+  const clients=leads.filter(l=>(l.status||'new')==='closed').length;
+  const ppl=peopleCount();
+  $('ovMonth').textContent=month;
+  $('ovWaiting').textContent=waiting;
+  $('ovClients').textContent=clients;
+  $('ovRate').textContent=ppl?Math.round(clients/ppl*100)+'%':'—';
+
+  /* ‏עמודות לפי שבוע */
+  const cur=weekStart(now).getTime(), WK=7*864e5;
+  const buckets=new Array(OV_WEEKS).fill(0);
+  for(const l of leads){
+    const t=new Date(l.created_at).getTime(); if(isNaN(t))continue;
+    const idx=OV_WEEKS-1-Math.floor((cur-weekStart(t).getTime())/WK);
+    if(idx>=0&&idx<OV_WEEKS)buckets[idx]++;
+  }
+  const peak=Math.max(1,...buckets);
+  const bars=$('ovBars'); bars.replaceChildren();
+  buckets.forEach((n,i)=>{
+    const col=document.createElement('div'); col.className='ov-bar'+(i===OV_WEEKS-1?' now':'');
+    const em=document.createElement('em'); em.textContent=n||'';
+    const bar=document.createElement('i'); bar.style.height=Math.round(n/peak*78)+'%';
+    const d=new Date(cur-(OV_WEEKS-1-i)*WK);
+    bar.title=n+' לידים · שבוע של '+d.getDate()+'.'+(d.getMonth()+1);
+    const u=document.createElement('u'); u.textContent=(i%2===0||i===OV_WEEKS-1)?d.getDate()+'.'+(d.getMonth()+1):'';
+    col.append(em,bar,u); bars.append(col);
+  });
+  const half=Math.floor(OV_WEEKS/2);
+  const recent=buckets.slice(half).reduce((a,b)=>a+b,0), older=buckets.slice(0,half).reduce((a,b)=>a+b,0);
+  $('ovTrend').textContent=older?(recent===older?'ללא שינוי · ':recent>older?'עולה · ':'יורד · ')+recent+' לעומת '+older:recent+' בסך הכל';
+
+  /* ‏מקורות */
+  const by=new Map();
+  for(const l of leads){const k=l.source||'direct'; by.set(k,(by.get(k)||0)+1)}
+  const rows=[...by.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const top=Math.max(1,...rows.map(r=>r[1]));
+  const box=$('ovSources'); box.replaceChildren();
+  $('ovSrcTotal').textContent=leads.length+' לידים';
+  if(!rows.length){const e=document.createElement('div');e.className='ov-empty';e.textContent='אין עדיין לידים';box.append(e)}
+  for(const [k,n] of rows){
+    const row=document.createElement('div'); row.className='ov-row';
+    const nm=document.createElement('span'); nm.textContent=SRC_LABEL[k]||k;
+    const tr=document.createElement('div'); tr.className='ov-track';
+    const fl=document.createElement('div'); fl.className='ov-fill'; fl.style.width=Math.round(n/top*100)+'%';
+    tr.append(fl);
+    const v=document.createElement('b'); v.textContent=n;
+    row.append(nm,tr,v); box.append(row);
+  }
+
+  /* ‏משפך */
+  const visits=(pageCounts.find(r=>r.stage===0)||{}).visits||0;
+  const contacted=leads.filter(l=>['contacted','closed'].includes(l.status||'new')).length;
+  const steps=[];
+  if(visits)steps.push(['כניסות לדף',visits,'var(--blue)']);
+  steps.push(['פנו אליך',ppl,'var(--purple)'],['נוצר קשר',contacted,'var(--amber)'],['לקוחות',clients,'var(--green)']);
+  const base=steps[0][1]||1;
+  const fn=$('ovFunnel'); fn.replaceChildren();
+  for(const [name,n,color] of steps){
+    const r=document.createElement('div'); r.className='ov-fn';
+    const l=document.createElement('div'); l.className='ov-fn-name';
+    const dot=document.createElement('i'); dot.className='ov-fn-dot'; dot.style.background=color;
+    const t=document.createElement('span'); t.textContent=name; l.append(dot,t);
+    const val=document.createElement('div'); val.className='ov-fn-val';
+    const b=document.createElement('b'); b.textContent=n;
+    const pc=document.createElement('small'); pc.textContent=Math.round(n/base*100)+'%';
+    val.append(b,pc); r.append(l,val); fn.append(r);
+  }
+
+  /* ‏דורש טיפול · ‏תזכורות שעברו, ואז לידים חדשים לפי ותק */
+  const todo=$('ovTodo'); todo.replaceChildren();
+  const due=leads.filter(l=>fuState(l.follow_up_at)==='due')
+    .sort((a,b)=>new Date(a.follow_up_at)-new Date(b.follow_up_at));
+  const fresh=leads.filter(l=>(l.status||'new')==='new'&&fuState(l.follow_up_at)!=='due')
+    .sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const list=[...due.map(l=>[l,'באיחור','var(--red)']),...fresh.map(l=>[l,'חדש','var(--purple)'])].slice(0,6);
+  $('ovTodoCount').textContent=(due.length+fresh.length)+' ממתינים';
+  if(!list.length){const e=document.createElement('div');e.className='ov-empty';e.textContent='הכל מטופל';todo.append(e)}
+  for(const [l,tag,color] of list){
+    const btn=document.createElement('button'); btn.type='button'; btn.className='ov-todo';
+    const dot=document.createElement('i'); dot.className='ov-todo-dot'; dot.style.background=color;
+    const nm=document.createElement('span'); nm.className='ov-todo-name'; nm.textContent=l.name||'—';
+    const tg=document.createElement('span'); tg.className='ov-todo-tag';
+    tg.textContent=tag; tg.style.color=color; tg.style.background='rgba(255,255,255,.05)';
+    const when=document.createElement('span'); when.className='ov-todo-tag'; when.style.color='var(--muted2)';
+    when.textContent=parts(tag==='באיחור'?l.follow_up_at:l.created_at).date;
+    btn.append(dot,nm,when,tg);
+    btn.addEventListener('click',()=>openLead(l.id));
+    todo.append(btn);
+  }
+}
+
 function syncSelection(){const n=selectedIds.size;$('bulkCount').textContent=`${n} נבחרו`;$('bulkBar').classList.toggle('show',n>0);const ids=filtered().map(l=>l.id);$('selectAll').checked=ids.length>0&&ids.every(id=>selectedIds.has(id))}
 function render(){
   updateStats();const items=filtered();$('leadList').replaceChildren();if(!items.length){show($('emptyState'));syncSelection();return}hide($('emptyState'));
@@ -2241,8 +2432,8 @@ $('ikDelete').addEventListener('click',()=>{
   show($('deleteConfirmBackdrop'));document.body.classList.add('locked');
 });
 
-const PANES={leads:'leadsPane',quiz:'quizPane',page:'pagePane',links:'linksPane',intake:'intakePane'};
-const TABS={leads:'tabLeads',quiz:'tabQuiz',page:'tabPage',links:'tabLinks',intake:'tabIntake'};
+const PANES={overview:'overviewPane',leads:'leadsPane',quiz:'quizPane',page:'pagePane',links:'linksPane',intake:'intakePane'};
+const TABS={overview:'tabOverview',leads:'tabLeads',quiz:'tabQuiz',page:'tabPage',links:'tabLinks',intake:'tabIntake'};
 // Realtime carries new leads and nothing else, so the panels behind the two
 // slower tabs are only refetched on login, on the refresh button, and once
 // every five minutes. Opening a tab is a request to see what is in it now,
@@ -2261,7 +2452,7 @@ function freshenTab(which){
 function markTabsLoaded(){const n=Date.now();tabLoaded.quiz=n;tabLoaded.page=n;tabLoaded.links=n;tabLoaded.intake=n}
 
 function setTab(which){
-  if(!PANES[which])which='leads';
+  if(!PANES[which])which='overview';
   for(const k in PANES){
     $(PANES[k]).classList.toggle('hidden',k!==which);
     $(TABS[k]).classList.toggle('on',k===which);
