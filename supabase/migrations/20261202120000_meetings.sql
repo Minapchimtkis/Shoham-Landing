@@ -29,33 +29,47 @@ begin
   end if;
 end $$;
 
-create table if not exists public.meetings(
-  id          uuid primary key default gen_random_uuid(),
+-- הסוג של leads.id אינו קבוע בין התקנות, ולכן הוא נקרא מהמסד ולא
+-- מונח. זאת בדיוק התבנית שכבר בשימוש ב-wa_clicks וב-quiz_results.
+do $$
+declare id_type text;
+begin
+  select format_type(a.atttypid, a.atttypmod) into id_type
+    from pg_attribute a
+   where a.attrelid = 'public.leads'::regclass and a.attname = 'id' and a.attnum > 0;
 
-  -- פגישה משויכת לליד, ואם הלקוח אינו במערכת נשמר שם חופשי.
-  -- מחיקת ליד אינה מוחקת את הפגישה · היא קרתה, והיומן מתעד אותה.
-  lead_id     uuid references public.leads(id) on delete set null,
-  client_name text,
+  if to_regclass('public.meetings') is null then
+    execute format($f$
+      create table public.meetings(
+        id          uuid primary key default gen_random_uuid(),
 
-  title       text        not null,
-  starts_at   timestamptz not null,
-  ends_at     timestamptz not null,
+        -- פגישה משויכת לליד, ואם הלקוח אינו במערכת נשמר שם חופשי.
+        -- מחיקת ליד אינה מוחקת את הפגישה · היא קרתה, והיומן מתעד אותה.
+        lead_id     %s references public.leads(id) on delete set null,
+        client_name text,
 
-  -- intro = שיחת היכרות · mapping = מיפוי · session = פגישת ליווי
-  kind        text        not null default 'session',
-  place       text,
-  notes       text,
-  status      text        not null default 'planned',
+        title       text        not null,
+        starts_at   timestamptz not null,
+        ends_at     timestamptz not null,
 
-  created_at  timestamptz not null default now(),
-  updated_at  timestamptz not null default now(),
+        -- intro = שיחת היכרות · mapping = מיפוי · session = פגישת ליווי
+        kind        text        not null default 'session',
+        place       text,
+        notes       text,
+        status      text        not null default 'planned',
 
-  constraint meetings_time_ck  check (ends_at > starts_at),
-  constraint meetings_kind_ck  check (kind in ('intro','mapping','session','other')),
-  constraint meetings_state_ck check (status in ('planned','done','cancelled')),
-  -- פגישה בלי לקוח כלל היא רשומה שאי אפשר לעשות איתה דבר.
-  constraint meetings_who_ck   check (lead_id is not null or nullif(btrim(coalesce(client_name,'')),'') is not null)
-);
+        created_at  timestamptz not null default now(),
+        updated_at  timestamptz not null default now(),
+
+        constraint meetings_time_ck  check (ends_at > starts_at),
+        constraint meetings_kind_ck  check (kind in ('intro','mapping','session','other')),
+        constraint meetings_state_ck check (status in ('planned','done','cancelled')),
+        -- פגישה בלי לקוח כלל היא רשומה שאי אפשר לעשות איתה דבר.
+        constraint meetings_who_ck   check (lead_id is not null
+          or nullif(btrim(coalesce(client_name,'')),'') is not null)
+      )$f$, id_type);
+  end if;
+end $$;
 
 -- היומן נשאל תמיד לפי טווח תאריכים, ולכן זה האינדקס שנדרש.
 create index if not exists meetings_starts_idx on public.meetings (starts_at);

@@ -1836,7 +1836,7 @@ const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMont
 const atMidnight=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const hhmm=iso=>{const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-function mtWhoName(m){ if(m.lead_id){const l=leads.find(x=>x.id===m.lead_id); if(l)return l.name||'לקוח'} return m.client_name||'לקוח' }
+function mtWhoName(m){ if(m.lead_id!=null){const l=leads.find(x=>String(x.id)===String(m.lead_id)); if(l)return l.name||'לקוח'} return m.client_name||'לקוח' }
 function mtOn(d){const k=dayKey(d);return meetings.filter(m=>dayKey(m.starts_at)===k)
   .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))}
 
@@ -1963,7 +1963,7 @@ function fillWho(sel){
     const op=document.createElement('option'); op.value=l.id; op.textContent=(l.name||'ללא שם')+' · '+(l.phone||'');
     who.append(op);
   }
-  who.value=sel||'';
+  who.value=sel==null?'':String(sel);
   $('mtNameWrap').classList.toggle('hidden',!!who.value);
 }
 
@@ -2002,7 +2002,9 @@ async function saveMt(){
   if(isNaN(starts)||isNaN(ends))return mtFail('התאריך או השעה אינם תקינים.');
   if(ends<=starts)return mtFail('שעת הסיום צריכה להיות אחרי ההתחלה.');
   const row={lead_id:leadId,client_name:leadId?null:name,
-    title:leadId?(leads.find(l=>l.id===leadId)?.name||'פגישה'):name,
+    /* ‏הערך מתיבת הבחירה הוא תמיד מחרוזת, ו-leads.id עשוי להיות
+       ‏מספר · ‏השוואה חמורה בין השניים נכשלת בשקט. */
+    title:leadId?(leads.find(l=>String(l.id)===String(leadId))?.name||'פגישה'):name,
     starts_at:starts.toISOString(),ends_at:ends.toISOString(),
     kind:$('mtKind').value,place:$('mtPlace').value.trim()||null,
     status:$('mtStatus').value,notes:$('mtNotes').value.trim()||null};
