@@ -179,6 +179,18 @@
   --p6: #d8b4fe;
   --gold: #f0c040;
 
+  /* ── צבע לכל מושג, ורק לו ──
+     הכלל שלמעלה אומר שסגול הוא צבע הנתונים. כאן הוא מורחב ולא
+     נשבר: לכל סוג נתון יש גוון קבוע, והוא נשאר אותו גוון מהשאלה
+     ועד התוצאה. מי שראה את ההכנסה בירוק בשלב הראשון מזהה אותה
+     בירוק גם בסיכום, בלי להקריא מקרא. זה אינו קישוט · זה קידוד. */
+  --t-in:    #34d399;   /* נכנס */
+  --t-out:   #fb923c;   /* יוצא */
+  --t-save:  var(--p5); /* מה שנשאר */
+  --t-asset: #38bdf8;   /* מה שנצבר */
+  --t-debt:  #f87171;   /* מה שחייבים */
+  --t-goal:  var(--gold);
+
   /* ── המבנה ──
      קווי שיער במקום מסגרות סביב קופסאות, כמו בדף חשבון. */
   --rule:   rgba(255,255,255,0.085);
@@ -415,7 +427,49 @@ h1 .hl {
 }
 
 /* ── שדות ── */
-.field { margin-bottom: 17px; }
+/* ── המשטח ──
+   הכלל בראש הקובץ הוא קווי שיער ולא קופסאות, ובצדק: רשת כרטיסים
+   הופכת דף חשבון לטופס. אבל מסך שלם של טקסט על חלל שחור קורא
+   כמשטח אחד ארוך, בלי לדעת איפה נגמרת שאלה ומתחילה הבאה.
+   הפשרה: משטח בעוצמה של 3 אחוז, בלי מסגרת, עם קו צבע דק אחד
+   בקצה שמסמן על מה השאלה. מספיק כדי להפריד, רחוק מלהיות קופסה. */
+.field {
+  position: relative;
+  padding: 13px 14px 12px;
+  border-radius: var(--r);
+  background: rgba(255,255,255,0.028);
+  transition: background .2s;
+}
+.field:focus-within { background: rgba(255,255,255,0.05); }
+
+/* קו הצבע · נצבע לפי data-tone ונשאר שקוף כשאין */
+.field:before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0; top: 12px; bottom: 12px;
+  width: 3px; border-radius: 999px;
+  background: var(--tone, transparent);
+  opacity: .85;
+}
+.field[data-tone="in"]    { --tone: var(--t-in) }
+.field[data-tone="out"]   { --tone: var(--t-out) }
+.field[data-tone="save"]  { --tone: var(--t-save) }
+.field[data-tone="asset"] { --tone: var(--t-asset) }
+.field[data-tone="debt"]  { --tone: var(--t-debt) }
+.field[data-tone="goal"]  { --tone: var(--t-goal) }
+
+/* ‏התווית מקבלת את הגוון · ‏קריאה אחת ויודעים על מה מדובר.
+   ‏הסגול בעוצמה מלאה נמדד ב-4.35 מול הקרקע, מתחת ל-4.5 שדרוש
+   ‏לטקסט בגודל רגיל · ‏לכן לכתיבה הוא יורד לגוון הבהיר שכבר
+   ‏קיים בלוח. הפס עצמו נשאר חזק, כי צורה אינה טקסט. */
+.field[data-tone] > label { color: var(--tone-text, var(--tone)); }
+.field[data-tone="save"] { --tone-text: var(--p6); }
+
+/* המיקוד נצבע בגוון של השדה ולא בסגול אחיד */
+.field[data-tone] .inp:focus {
+  border-bottom-color: var(--tone);
+  box-shadow: 0 1px 0 0 var(--tone);
+}
 .field { margin-bottom: 21px; }
 .field > label, .qlabel {
   display: block;
@@ -506,19 +560,43 @@ h1 .hl {
 
 /* ── תוצאה חיה בתוך שלב ── */
 /* הקריאה החיה. שורה מדודה עם קו מעליה, כמו סכום ביניים בדף חשבון. */
+/* ‏התשובה שמופיעה תוך כדי · ‏זאת הייתה שורה אפורה מתחת לקו
+   ‏שיער, וקל היה לפספס אותה. היא המקום היחיד בשלבים שבו
+   ‏המחשבון מחזיר משהו לפני הסוף, ולכן היא צריכה להיראות כמו
+   ‏תשובה ולא כמו הערת שוליים. הגוון מגיע מהנתון שהיא מציגה. */
 .live {
-  margin-top: 8px;
-  border-top: 1px solid var(--rule-2);
-  padding: 13px 2px 0;
-  font-size: 13.5px; color: var(--text-2);
-  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 13px 0 4px;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--live-tone, var(--p5)) 12%, transparent);
+  display: flex; justify-content: space-between; align-items: center;
   gap: 12px;
+  animation: liveIn .34s cubic-bezier(.22,1,.36,1);
+}
+.live > span {
+  font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.76);
+  line-height: 1.45;
 }
 .live b {
-  font-size: 22px; font-weight: 800; color: var(--p6);
-  letter-spacing: -0.5px;
+  font-size: 23px; font-weight: 800;
+  color: var(--live-text, var(--live-tone, var(--p6)));
+  letter-spacing: -0.5px; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
-.live.warn b { color: var(--gold); }
+.live small {
+  display: block; margin-top: 3px;
+  font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.48);
+}
+#liveRate   { --live-tone: var(--t-save);  --live-text: var(--p6) }
+#liveNet    { --live-tone: var(--t-asset) }
+#liveDebt   { --live-tone: var(--t-debt)  }
+#liveSaving { --live-tone: var(--t-save);  --live-text: var(--p6) }
+.live.warn  { --live-tone: var(--gold)    }
+
+.live[hidden] { display: none }
+
+@keyframes liveIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .live { animation: none } }
 
 /* ── ניווט ── */
 .nav { display: flex; gap: 10px; margin-top: 26px; }
@@ -1529,23 +1607,23 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
         <label for="age">גיל</label>
         <span class="inp-wrap"><input class="inp" id="age" type="number" inputmode="numeric" min="16" max="90" step="1" placeholder="למשל 29"></span>
       </div>
-      <div class="field">
+      <div class="field" data-tone="in">
         <label for="income">הכנסה נטו חודשית</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="income" type="number" inputmode="numeric" min="0" step="100" placeholder="12,000"></span>
         <p class="hint">מה שנכנס לחשבון בפועל, אחרי מס. אם יש בן/בת זוג שאתם מתכננים יחד, סכמו את שניכם.</p>
       </div>
-      <div class="field">
+      <div class="field" data-tone="out">
         <label for="expenses">הוצאות חודשיות ממוצעות</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="expenses" type="number" inputmode="numeric" min="0" step="100" placeholder="9,000"></span>
       </div>
-      <div class="field">
+      <div class="field" data-tone="save">
         <label for="saving">כמה מצליחים לחסוך או להשקיע בכל חודש?</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="saving" type="number" inputmode="numeric" min="0" step="100" placeholder="3,000"></span>
         <p class="hint">כולל הפקדות קבועות לקרן השתלמות, לקופת גמל להשקעה או לתיק. לא כולל הפרשות שהמעסיק מבצע לפנסיה.</p>
       </div>
 
       <div class="live" id="liveRate" hidden>
-        <span id="liveRateLabel">שיעור החיסכון שלכם</span>
+        <span id="liveRateLabel">שיעור החיסכון שלכם<small id="liveRateSub"></small></span>
         <b id="liveRateVal"></b>
       </div>
     </div>
@@ -1555,24 +1633,24 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
       <h2 class="step-title">מה כבר נצבר</h2>
       <p class="step-note">כמה כסף יש לכם היום, בכל מקום שהוא. שדה ריק נחשב אפס.</p>
 
-      <div class="field">
+      <div class="field" data-tone="asset">
         <label for="aCash">עובר ושב</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp asset" id="aCash" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span>
       </div>
-      <div class="field">
+      <div class="field" data-tone="asset">
         <label for="aSave">חיסכון ופיקדונות</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp asset" id="aSave" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span>
       </div>
-      <div class="field">
+      <div class="field" data-tone="asset">
         <label for="aPort">תיק השקעות</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp asset" id="aPort" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span>
       </div>
-      <div class="field">
+      <div class="field" data-tone="asset">
         <label for="aFund">קרנות וקופות</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp asset" id="aFund" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span>
         <p class="hint">קרן השתלמות, קופת גמל להשקעה, פוליסת חיסכון. פנסיה נכנסת רק אם אתם מתכננים למשוך ממנה בגיל שבחרתם.</p>
       </div>
-      <div class="field">
+      <div class="field" data-tone="asset">
         <label for="aOther">נכסים נוספים</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp asset" id="aOther" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span>
       </div>
@@ -1586,11 +1664,11 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
       </div>
 
       <div id="propBlock" hidden>
-        <div class="field">
+        <div class="field" data-tone="asset">
           <label for="propVal">שווי משוער של הנכס</label>
           <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp asset" id="propVal" type="number" inputmode="numeric" min="0" step="10000" placeholder="0"></span>
         </div>
-        <div class="field">
+        <div class="field" data-tone="debt">
           <label for="mortgage">יתרת המשכנתא</label>
           <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="mortgage" type="number" inputmode="numeric" min="0" step="10000" placeholder="0"></span>
         </div>
@@ -1624,11 +1702,11 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
       </div>
 
       <div id="loanBlock" hidden>
-        <div class="field">
+        <div class="field" data-tone="debt">
           <label for="loanBal">יתרת ההלוואות</label>
           <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="loanBal" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span>
         </div>
-        <div class="field">
+        <div class="field" data-tone="debt">
           <label for="loanPay">החזר חודשי</label>
           <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="loanPay" type="number" inputmode="numeric" min="0" step="100" placeholder="0"></span>
         </div>
@@ -1644,7 +1722,7 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
       </div>
 
       <div id="otherDebtBlock" hidden>
-        <div class="field">
+        <div class="field" data-tone="debt">
           <label for="otherDebt">סכום משוער</label>
           <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="otherDebt" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span>
         </div>
@@ -1694,7 +1772,7 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
       <h2 class="step-title">מה זה ביטחון כלכלי בשבילכם</h2>
       <p class="step-note">השלב האחרון, ואולי החשוב מכולם.</p>
 
-      <div class="field">
+      <div class="field" data-tone="goal">
         <label for="freedom">כמה כסף הייתם רוצים שיהיה לכם בכל חודש כדי להרגיש בטוחים כלכלית?</label>
         <span class="inp-wrap cur"><span class="cur-sign">₪</span><input class="inp" id="freedom" type="number" inputmode="numeric" min="0" step="500" placeholder="10,000"></span>
         <p class="hint">זהו הסכום החודשי שאתם מעריכים שתצטרכו כדי לממן את סגנון החיים הרצוי לכם, ללא תלות מלאה בהכנסה מעבודה. בערך של היום.</p>
@@ -1709,7 +1787,7 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
       </div>
 
       <div id="targetBlock" hidden>
-        <div class="field">
+        <div class="field" data-tone="goal">
           <label for="targetAge">גיל היעד</label>
           <span class="inp-wrap"><input class="inp" id="targetAge" type="number" inputmode="numeric" min="20" max="95" step="1" placeholder="55"></span>
         </div>
@@ -2266,7 +2344,18 @@ function refreshLive() {
       var r = st.saving / st.income;
       $('liveRateVal').textContent = pct(r, r < 0.1 ? 1 : 0);
       rateBox.classList.toggle('warn', r < 0.1);
-      $('liveRateLabel').textContent = r === 0 ? 'שיעור החיסכון שלכם כרגע' : 'שיעור החיסכון שלכם';
+      /* ‏האחוז לבדו מופשט · ‏השורה שמתחתיו אומרת כמה זה בשקלים
+         ‏וכמה נשאר אחרי ההוצאות · ‏אלה המספרים שהם מזהים. */
+      var left = st.income - st.expenses, sub = $('liveRateSub');
+      if (sub) {
+        var bits = [shekel(st.saving) + ' בחודש'];
+        if (st.expenses > 0)
+          bits.push(left >= 0 ? 'נשאר ' + shekel(left) + ' אחרי ההוצאות'
+                              : 'ההוצאות גבוהות מההכנסה ב' + shekel(-left));
+        sub.textContent = bits.join(' · ');
+      }
+      $('liveRateLabel').firstChild.nodeValue =
+        r === 0 ? 'שיעור החיסכון שלכם כרגע' : 'שיעור החיסכון שלכם';
     }
   }
 
