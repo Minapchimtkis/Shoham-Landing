@@ -5965,7 +5965,7 @@ html.menu-open .sticky-cta { opacity: 0; pointer-events: none; }
 
 <!-- ── THE GIFT ── -->
 <section class="gift-section reveal">
-  <div class="gift-rule"><span id="giftRule">מתנה ממני אליכם</span></div>
+  <div class="gift-rule"><span id="giftRule">כלים ממני אליכם</span></div>
 
   <div class="gift-grid">
     <a class="gift-card" href="/financial-security/">
@@ -5983,6 +5983,23 @@ html.menu-open .sticky-cta { opacity: 0; pointer-events: none; }
       </span>
       <span class="gift-side">
         <b class="gift-free" id="giftFree">חינם</b>
+        <svg class="gift-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+      </span>
+    </a>
+    <a class="gift-card" href="/budget-2027/">
+      <span class="gift-ico tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2"/>
+          <path d="M4 9.5h16"/><path d="M4 14.5h16"/><path d="M10 9.5V20"/>
+        </svg>
+      </span>
+      <span class="gift-text">
+        <h3 id="budTitle">קובץ תקציב 2027</h3>
+        <p id="budText">כל השנה הכלכלית שלכם בגוגל שיטס</p>
+      </span>
+      <span class="gift-side">
+        <b class="gift-free" id="budPrice">39 ₪</b>
         <svg class="gift-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
       </span>
     </a>
@@ -8133,7 +8150,10 @@ const translations = {
     quizCta: 'לשאלון האישי ←',
     waName: 'שוהם אבו',
     qPrice: 'כמה זה עולה?',
-    giftRule: 'מתנה ממני אליכם',
+    giftRule: 'כלים ממני אליכם',
+    budTitle: 'קובץ תקציב 2027',
+    budText: 'כל השנה הכלכלית שלכם בגוגל שיטס',
+    budPrice: '39 ₪',
     giftTitle: 'מחשבון ביטחון כלכלי',
     giftText: 'מתי הכסף יתחיל לעבוד במקומכם',
     giftFree: 'חינם',
@@ -8230,7 +8250,10 @@ const translations = {
     quizCta: 'Take the quiz →',
     waName: 'Shoham Abu',
     qPrice: 'How much does it cost?',
-    giftRule: 'A gift from me to you',
+    giftRule: 'Tools from me to you',
+    budTitle: '2027 budget file',
+    budText: 'Your whole financial year in Google Sheets',
+    budPrice: '₪39',
     giftTitle: 'Financial security calculator',
     giftText: 'When your money starts working for you',
     giftFree: 'Free',
@@ -8434,7 +8457,7 @@ function setLang(lang) {
 
   /* ‏לפי מזהה ולא לפי אינדקס · רשימות שמתחלקות לפי מיקום
      ‏נשברות ברגע שמישהו מוסיף אלמנט באמצע. */
-  ['giftRule','giftTitle','giftText','giftFree','stickyCtaText'].forEach(k => {
+  ['giftRule','giftTitle','giftText','giftFree','budTitle','budText','budPrice','stickyCtaText'].forEach(k => {
     const el = document.getElementById(k);
     if (el) el.textContent = t[k];
   });
