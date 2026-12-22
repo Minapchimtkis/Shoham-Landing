@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>קובץ תקציב 2027 בגוגל שיטס | שוהם אבו, ליווי כלכלי לצעירים</title>
+<title>קובץ התקציב בגוגל שיטס | שוהם אבו, ליווי כלכלי לצעירים</title>
 <meta name="description" content="קובץ תקציב בגוגל שיטס שמתאים את עצמו לשלב שלכם בחיים: מיפוי כלכלי, 12 חודשים, מחשבונים, הלוואות, יעדים וסיכום שנתי. מחיר השקה 39 ש״ח, תשלום חד פעמי.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="תקציב 2027: פותחים את השנה עם סדר בכסף">
+<meta property="og:title" content="קובץ התקציב: סדר בכסף, כל שנה מחדש">
 <meta property="og:description" content="הקובץ שאני עובד איתו מול הלקוחות שלי בליווי. מחיר השקה 39 ש״ח, תשלום חד פעמי.">
 <meta property="og:image" content="https://shohamfinance.co.il/budget-2027/img/og.jpg">
 <meta property="og:url" content="https://shohamfinance.co.il/budget-2027/">
@@ -15,7 +15,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "קובץ תקציב 2027 בגוגל שיטס",
+  "name": "קובץ התקציב בגוגל שיטס",
   "description": "קובץ תקציב בגוגל שיטס שמתאים את עצמו לשלב שלכם בחיים: מיפוי כלכלי, 12 חודשי מעקב, 8 מחשבונים, הלוואות, יעדים וסיכום שנתי.",
   "image": "https://shohamfinance.co.il/budget-2027/img/og.jpg",
   "brand": {"@type": "Brand", "name": "שוהם אבו, ליווי כלכלי לצעירים"},
@@ -157,8 +157,9 @@ section{position:relative;padding:96px 0}
 /* price */
 .price{background:linear-gradient(135deg,var(--purple-ink),var(--purple) 55%,var(--purple-2));color:#fff;overflow:hidden}
 .price .wrap{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center}
-.price h2{color:#fff}
+.price h2{color:#fff;font-size:clamp(34px,4.6vw,50px)}
 .price .lead{color:rgba(255,255,255,.88);margin-top:16px}
+.price .shawarma+.lead{margin-top:36px}
 .price-card{background:#fff;color:var(--body);border-radius:26px;padding:38px 34px;box-shadow:0 30px 70px rgba(20,10,60,.35)}
 .price-card .name{font-size:18px;font-weight:800;color:var(--ink)}
 .amount{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
@@ -250,7 +251,7 @@ ol.inc-grid li::before{counter-increment:i;content:counter(i);display:grid;place
 .about-box p{margin-top:12px}
 .about-box .quote{margin-top:18px;font-weight:800;color:var(--ink);font-size:clamp(19px,2vw,22px);line-height:1.5}
 .shawarma{margin-top:14px;font-size:clamp(22px,2.6vw,28px);font-weight:800;color:#fff}
-.price .lead+.lead{margin-top:10px}
+.price .lead+.lead{margin-top:18px}
 .price-card .launch-badge+.amount{margin-top:10px}
 .price-card .name.small{font-size:16px;margin-top:22px}
 .price-card ul{margin:14px 0 22px}
@@ -350,6 +351,14 @@ main{overflow-x:clip}
 .top.scrolled{box-shadow:0 6px 24px rgba(61,42,153,.10)}
 html.anim .rv{opacity:0;transform:translate3d(var(--x,0),var(--y,32px),0) scale(var(--s,1));transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s);will-change:opacity,transform}
 html.anim .rv.in{opacity:1;transform:none;will-change:auto}
+/* כרטיס המחיר נכנס מהצד, נוחת עם קפיצה קטנה, והמחיר קופץ אחריו */
+html.anim .price-card.rv{transform:translate3d(var(--px,-220px),var(--py,0px),0) rotate(var(--pr,-8deg)) scale(.86);transition:opacity .55s ease .1s,transform 1.15s cubic-bezier(.2,1.35,.35,1) .1s}
+html.anim .price-card.rv.in,html.anim .price-card.rv.in.lift{transform:none;transition:opacity .55s ease .1s,transform 1.15s cubic-bezier(.2,1.35,.35,1) .1s,translate .25s ease,box-shadow .25s ease}
+html.anim .price-card.rv.in .amount b{display:inline-block;animation:pricePop .7s cubic-bezier(.2,1.4,.4,1) 1s both}
+html.anim .price-card.rv.in .launch-badge{animation:badgeIn .5s ease 1.25s both}
+@keyframes pricePop{0%{opacity:0;transform:scale(.55)}100%{opacity:1;transform:none}}
+@keyframes badgeIn{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+@media (max-width:980px){html.anim .price-card.rv{--px:0px;--py:90px;--pr:3deg}}
 html.anim .shot .card img,html.anim .shot .phone img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .15s)}
 html.anim .shot.rv:not(.in) .card img,html.anim .shot.rv:not(.in) .phone img{transform:scale(1.07)}
 .hero-img img{transition:transform .2s linear}
@@ -597,7 +606,7 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
     <div class="hero-viz" aria-hidden="true">
       <div class="viz-glow"></div>
       <div class="viz-card">
-        <div class="viz-head"><b>הלוח שלי</b><span>ינואר 2027</span></div>
+        <div class="viz-head"><b>הלוח שלי</b><span>ינואר</span></div>
         <div class="viz-kpis">
           <div class="k"><span>נכנס</span><b data-to="12600">0 ₪</b></div>
           <div class="k"><span>יצא</span><b data-to="11365">0 ₪</b></div>
@@ -631,7 +640,7 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq-track"><span>שכר דירה</span><span>סופר ומזון</span><span>דלק וחניה</span><span>ארנונה</span><span>חשמל</span><span>מים וגז</span><span>ביטוח רכב</span><span>אינטרנט וטלוויזיה</span><span>טלפון נייד</span><span>אוכל בחוץ ובילויים</span><span>ביגוד והנעלה</span><span>בריאות ותרופות</span><span>תחבורה ציבורית</span><span>חופשות וטיולים</span><span>תחביבים</span><span>חיות מחמד</span><span>ועד בית</span><span>קרן חירום</span><span>חיסכון לדירה</span><span>השקעות בשוק ההון</span><span>שכר דירה</span><span>סופר ומזון</span><span>דלק וחניה</span><span>ארנונה</span><span>חשמל</span><span>מים וגז</span><span>ביטוח רכב</span><span>אינטרנט וטלוויזיה</span><span>טלפון נייד</span><span>אוכל בחוץ ובילויים</span><span>ביגוד והנעלה</span><span>בריאות ותרופות</span><span>תחבורה ציבורית</span><span>חופשות וטיולים</span><span>תחביבים</span><span>חיות מחמד</span><span>ועד בית</span><span>קרן חירום</span><span>חיסכון לדירה</span><span>השקעות בשוק ההון</span></div></div>
+<div class="marquee" aria-hidden="true"><div class="mq-track"><span>שכר דירה</span><span>סופר ומזון</span><span>דלק וחניה</span><span>ארנונה</span><span>חשמל</span><span>מים וגז</span><span>ביטוח רכב</span><span>אינטרנט וטלוויזיה</span><span>טלפון נייד</span><span>אוכל בחוץ ובילויים</span><span>ביגוד והנעלה</span><span>בריאות ותרופות</span><span>תחבורה ציבורית</span><span>חופשות וטיולים</span><span>כסף לכיף</span><span>חיות מחמד</span><span>ועד בית</span><span>קרן חירום</span><span>חיסכון לדירה</span><span>השקעות בשוק ההון</span><span>שכר דירה</span><span>סופר ומזון</span><span>דלק וחניה</span><span>ארנונה</span><span>חשמל</span><span>מים וגז</span><span>ביטוח רכב</span><span>אינטרנט וטלוויזיה</span><span>טלפון נייד</span><span>אוכל בחוץ ובילויים</span><span>ביגוד והנעלה</span><span>בריאות ותרופות</span><span>תחבורה ציבורית</span><span>חופשות וטיולים</span><span>כסף לכיף</span><span>חיות מחמד</span><span>ועד בית</span><span>קרן חירום</span><span>חיסכון לדירה</span><span>השקעות בשוק ההון</span></div></div>
 <section class="status" aria-labelledby="fit-title">
   <div class="wrap">
     <div class="intro center">
@@ -687,24 +696,36 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
       <div class="pphone">
         <div class="device"><span class="island" aria-hidden="true"></span>
           <div class="screen"><div class="ptrack">
-              <div class="pslide" data-t=".0624" data-b=".1840"><img src="img/phone-dash.webp" alt="לוח הבקרה האישי בטלפון: נכנס, יצא, תקציב החודש, לאן הלך הכסף, איפה חרגתי, היעדים והשנה שלי" width="800" height="3040" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
-              <div class="pslide" data-t=".1863" data-b=".2466" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="3040" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
-              <div class="pslide" data-t=".3986" data-b=".5726" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="3040" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
-              <div class="pslide" data-t=".5748" data-b=".6569" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="3040" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
-              <div class="pslide" data-t=".6591" data-b=".7425" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="3040" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
-              <div class="pslide" data-t=".7448" data-b=".8589" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="3040" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
+              <div class="pslide" data-t=".0377" data-b=".1122"><img src="img/phone-dash.webp" alt="לוח הבקרה האישי בטלפון: נכנס, יצא, תקציב החודש, החודש בעוגה, לאן הלך הכסף, איפה חרגתי, היעדים והשנה שלי" width="800" height="4645" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
+              <div class="pslide" data-t=".1188" data-b=".1531" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="4645" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
+              <div class="pslide" data-t=".1597" data-b=".2786" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="4645" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
+              <div class="pslide" data-t=".3836" data-b=".5976" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="4645" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
+              <div class="pslide" data-t=".6043" data-b=".6530" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="4645" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
+              <div class="pslide" data-t=".6596" data-b=".7089" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="4645" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
+              <div class="pslide" data-t=".7156" data-b=".9051" aria-hidden="true"><img src="img/phone-dash.webp" alt="" width="800" height="4645" loading="lazy" draggable="false"><span class="phl" aria-hidden="true"></span></div>
           </div></div>
         </div>
       </div>
       <div class="pcaps" aria-live="polite">
         <div class="pcap on"><h3>רואים כמה נכנס וכמה יוצא.</h3><p>כל חודש, במבט אחד.</p></div>
         <div class="pcap"><h3>מזהים חריגה מהתקציב.</h3><p>הפס אומר לכם מתי לעצור.</p></div>
+        <div class="pcap"><h3>רואים את כל החודש בעוגה אחת.</h3><p>קבועות, משתנות, חיסכון ומה שנשאר.</p></div>
         <div class="pcap"><h3>רואים לאן הלך כל שקל.</h3><p>כל קטגוריה, בשקלים ובאחוזים.</p></div>
         <div class="pcap"><h3>יודעים בדיוק איפה לשים לב.</h3><p>באילו קטגוריות עברתם את התכנון.</p></div>
         <div class="pcap"><h3>מתקדמים ליעדים שלכם.</h3><p>קרן חירום, דירה, או כל יעד אחר.</p></div>
         <div class="pcap"><h3>רואים את כל השנה.</h3><p>כמה נכנס, יצא ונחסך מתחילת השנה.</p></div>
       </div>
-      <div class="pdots"><button type="button" aria-label="שלב 1" aria-current="true"></button><button type="button" aria-label="שלב 2"></button><button type="button" aria-label="שלב 3"></button><button type="button" aria-label="שלב 4"></button><button type="button" aria-label="שלב 5"></button><button type="button" aria-label="שלב 6"></button></div>
+      <div class="pdots"><button type="button" aria-label="שלב 1" aria-current="true"></button><button type="button" aria-label="שלב 2"></button><button type="button" aria-label="שלב 3"></button><button type="button" aria-label="שלב 4"></button><button type="button" aria-label="שלב 5"></button><button type="button" aria-label="שלב 6"></button><button type="button" aria-label="שלב 7"></button></div>
+    </div>
+
+    <div class="feat wide">
+      <div class="feat-text"><h3>מתחילים בדרך שמתאימה לכם.</h3><p>מיפוי מלא שמראה איפה אתם עומדים, או תקציב פשוט תוך 10 דקות. כפתור אחד, ואתם בפנים.</p></div>
+      <div class="shot"><div class="card"><img src="img/f-start.webp" alt="מסך מתחילים כאן עם שנת התקציב ושני מסלולים: מתחילים במיפוי כלכלי, או רק תקציב חודשי" width="1200" height="718" loading="lazy"></div></div>
+    </div>
+
+    <div class="feat">
+      <div class="feat-text"><h3>ארבע שאלות, ורואים איפה אתם עומדים.</h3><p>כמה נכנס, כמה יוצא, השווי הנקי, ולאן הולך הכסף בחודש רגיל.</p></div>
+      <div class="shot"><div class="card narrow"><img src="img/f-map.webp" alt="המיפוי הכלכלי: סטטוס, נכנס ויוצא בחודש רגיל, שווי נקי, ועוגה של לאן הולך הכסף" width="634" height="850" loading="lazy"></div></div>
     </div>
 
     <div class="feat">
@@ -714,7 +735,7 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
 
     <div class="feat wide">
       <div class="feat-text"><h3>עוקבים אחרי הלוואות, תשלומים וחסכונות.</h3></div>
-      <div class="shot"><div class="card"><img src="img/f-debts.webp" alt="טבלת חובות והלוואות" width="1062" height="328" loading="lazy"></div></div>
+      <div class="shot"><div class="card"><img src="img/f-debts.webp" alt="טבלת חובות והלוואות" width="1094" height="396" loading="lazy"></div></div>
     </div>
 
     <div class="feat wide">
@@ -762,7 +783,8 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
     <div>
       <h2 id="buy-title">כמה זה עולה?</h2>
       <p class="shawarma">פחות ממנת שווארמה 🌯</p>
-      <p class="lead">כלי לניהול התקציב שלכם לכל שנת 2027. בלי מנוי ובלי התחייבות.</p>
+      <p class="lead">כולנו רוצים להרגיש קצת יותר בשליטה על הכסף שלנו, אבל לא תמיד יודעים מאיפה להתחיל. במקום לנחש ולנסות לעקוב אחרי כל הוצאה, תוכלו לעשות סדר, להבין לאן הכסף הולך, כמה באמת נשאר לכם ואיפה אפשר לשפר. יש כאן גם מיפוי כלכלי, תקציב פשוט לבנייה בכמה דקות ומחשבונים למשכנתאות, הלוואות, ביטוחים ומנויים. הכול במקום אחד, בלי להסתבך ובלי צורך בידע קודם.</p>
+      <p class="lead">התשלום הוא חד פעמי, בלי מנוי חודשי ובלי התחייבות. הקובץ נשאר אצלכם. המטרה היא לא רק לעקוב אחרי הכסף, אלא להתחיל לגרום לו לעבוד לטובתכם.</p>
     </div>
     <div class="price-card">
       <div class="name">תשלום חד פעמי</div>
@@ -774,6 +796,7 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>הלוואות, יעדים וקרן חירום</span></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>לוח בקרה וסיכום שנתי</span></li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>מחשב וטלפון</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>עותק חדש בכל שנה, בלי לשלם שוב</span></li>
       </ul>
       <a class="btn js-pay" href="#buy">יאללה, אני רוצה את הקובץ</a>
       <p class="note">מוצר דיגיטלי שנשלח מיד בקישור. אחרי שליחת הקישור לא ניתן לבטל את הרכישה. <a href="terms/">תקנון</a></p>
@@ -793,7 +816,8 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
       <details><summary>יש לי מינוס בבנק. זה יעזור לי?</summary><p>הקובץ מראה לאן הולך כל שקל ואיפה חורגים, וזה הצעד הראשון לצאת מהמינוס. הוא כלי לסדר, לא פתרון קסם. אם תרצו יד מכוונת, אפשר לדבר איתי על ליווי.</p></details>
       <details><summary>זה מתאים לזוג?</summary><p>כן. בוחרים "זוג צעיר" ומקבלים גם את המשכורת של בן/בת הזוג וחיסכון לחתונה ולדירה. אפשר לשתף את העותק ולעבוד עליו יחד.</p></details>
       <details><summary>אפשר לשנות ולהוסיף קטגוריות?</summary><p>כן. משנים שמות, מוחקים ומוסיפים. ואם אף סטטוס לא מתאים לכם, בוחרים "אחר".</p></details>
-      <details><summary>למה קובץ ולא אפליקציה?</summary><p>אין מנוי חודשי, לא מחברים חשבון בנק, והנתונים נשארים אצלכם בדרייב. משלמים פעם אחת ומשתמשים כל השנה.</p></details>
+      <details><summary>מה קורה בשנה הבאה?</summary><p>הקובץ לא נגמר בדצמבר. בכל שנה חדשה פותחים את הקישור מהקבלה ויוצרים עותק נקי, והשנה מתעדכנת בו לבד. העותק תמיד בגרסה הכי עדכנית, בלי לשלם שוב.</p></details>
+      <details><summary>למה קובץ ולא אפליקציה?</summary><p>אין מנוי חודשי, לא מחברים חשבון בנק, והנתונים נשארים אצלכם בדרייב. משלמים פעם אחת ומשתמשים שנה אחרי שנה.</p></details>
     </div>
   </div>
 </section>
@@ -819,7 +843,7 @@ html.anim .price-line s.old.cut+b,html.anim .amount s.old.cut+b{animation:priceP
 /* הדביקו כאן את הקישור לדף התשלום של מורנינג. כל עוד הוא ריק, הכפתורים פותחים וואטסאפ. */
 var PAY_URL = 'https://mrng.to/YkNMFU0rlr';
 var WA_NUMBER = '972507228755';
-var WA_BUY_TEXT = 'היי שוהם, אני רוצה לקנות את קובץ תקציב 2027';
+var WA_BUY_TEXT = 'היי שוהם, אני רוצה לקנות את קובץ התקציב';
 var WA_TALK_TEXT = 'היי שוהם, אשמח לשיחת אפיון';
 var CONTACT_EMAIL = 'shohamfinance23@gmail.com';
 /* מספר עוסק פטור. כל עוד הוא ריק, הוא לא מוצג בדף. */
@@ -939,7 +963,7 @@ var BUSINESS_ID = '214227399';
     reveal = function(){
       var limit = window.innerHeight * 0.9;
       pending = pending.filter(function(el){
-        if (el.getBoundingClientRect().top < limit) { el.classList.add('in'); return false; }
+        if (el.getBoundingClientRect().top < (el.classList.contains('price-card') ? window.innerHeight * 0.62 : limit)) { el.classList.add('in'); return false; }
         return true;
       });
       checkCounters();
@@ -1049,7 +1073,7 @@ document.querySelectorAll('.inc-btn').forEach(function(b){
   var track = car.querySelector('.ptrack'), slides = car.querySelectorAll('.pslide');
   var caps = car.querySelectorAll('.pcap'), dots = car.querySelectorAll('.pdots button');
   var screen = car.querySelector('.screen');
-  var N = slides.length, cur = 0, RATIO = 3040/800, X0 = 0.0389, X1 = 0.9635;
+  var N = slides.length, cur = 0, RATIO = 4645/800, X0 = 0.0389, X1 = 0.9635;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function layout(){
